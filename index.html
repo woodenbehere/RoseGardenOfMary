@@ -343,8 +343,9 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .site-foot a:hover{text-decoration:underline}
 .site-foot .mail-link{display:inline-grid;place-items:center;min-width:24px;min-height:32px}
 /* next prayer under the decade you're on */
-.next-prayer{background:var(--marian-soft);border-radius:12px;padding:10px 14px;margin:-2px 0 14px;max-width:600px}
+.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--marian-soft);border-radius:12px;padding:10px 14px;margin:-2px 0 14px;max-width:600px}
 .next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--marian);font-weight:600}
+.next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
 .next-prayer p{margin:4px 0 0;font-size:calc(17.5px*var(--ps,1));line-height:1.6}
 .next-prayer p::first-letter{color:inherit}
@@ -433,7 +434,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v9</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v10</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -721,7 +722,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="9";
+const APP_VERSION="10";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1363,7 +1364,7 @@ function updateNext(){
     const i=c[sl.dataset.key]||0,kind=DEC_SEQ[i];
     const title=kind==="hm"?`${T("Hail Mary","Ave Maria")} <span class="np-of">${i} ${T("of","ex")} 10</span>`:decLabel(i);
     const text=kind==="of"?P.ourFather:kind==="hm"?P.hailMary:kind==="gb"?P.gloryBe:kind==="fp"?P.fatima:P.pardonPrayer;
-    sl.innerHTML=`<div class="next-prayer" aria-live="polite"><span class="np-label">${T("Next","Proxime")} · ${title}</span><p>${esc(text)}</p></div>`;
+    sl.innerHTML=`<div class="next-prayer" aria-live="polite"><span class="np-label">${T("Next","Proxime")} · ${title}<span class="np-hint" aria-hidden="true">‹ ${T("swipe","trahe")} ›</span></span><p>${esc(text)}</p></div>`;
   });
 }
 function bindAnother(){const f=$("finishBtn");if(f)f.onclick=finishRosary;const b=$("anotherBtn");if(b)b.onclick=()=>{
@@ -1403,13 +1404,35 @@ function checkRosary(){
 }
 $("prayBody").addEventListener("click",e=>{
   const b=e.target.closest(".hm-rose");if(!b)return;e.preventDefault();
-  const row=b.closest(".hm-row"),key=row.dataset.key,counts=hmCounts(),c=counts[key]||0,i=+b.dataset.i;
-  const nc=(i===c-1)?c-1:Math.min(DEC_N,c+1);   // tap the newest icon to take it back; any other icon adds the next one
+  const row=b.closest(".hm-row"),c=hmCounts()[row.dataset.key]||0,i=+b.dataset.i;
+  setBeads(row,(i===c-1)?c-1:Math.min(DEC_N,c+1));   // tap the newest icon to take it back; any other icon adds the next one
+});
+function setBeads(row,nc){
+  const key=row.dataset.key,counts=hmCounts(),c=counts[key]||0;
   counts[key]=nc;hmSave();row.innerHTML=hmRowInner(key);row.closest("li").classList.toggle("dec-done",nc===DEC_N);applySecDone();updateNext();row.setAttribute("aria-label",`${T("Prayers said","Orationes dictae")}: ${nc} / ${DEC_N}`);
   if(nc===DEC_N){[...row.children].forEach((r,j)=>{r.classList.add("pop");r.querySelector("svg").style.animationDelay=(j*40)+"ms"});toast(isComplete(key.slice(0,-1))?T("All five decades prayed. Continue with the closing prayers.","Quinque decades dictae. Perge ad orationes conclusivas."):T("Decade complete","Decas completa"))}
   else if(nc>c){row.children[nc-1].classList.add("pop")}
   checkRosary();
-});
+}
+/* Swipe the next-prayer box: left = forward one bead, right = back one bead.
+   Back at the start of a decade steps back into the previous decade. */
+let swipe=null;
+$("prayBody").addEventListener("touchstart",e=>{const box=e.target.closest(".next-prayer");if(!box||e.touches.length!==1)return;
+  swipe={box,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,horiz:null}},{passive:true});
+$("prayBody").addEventListener("touchmove",e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+  if(swipe.horiz===null&&(Math.abs(dx)>8||Math.abs(dy)>8))swipe.horiz=Math.abs(dx)>Math.abs(dy);
+  if(swipe.horiz){swipe.dx=dx;swipe.box.style.transition="none";swipe.box.style.transform=`translateX(${dx*.5}px)`;swipe.box.style.opacity=String(1-Math.min(.5,Math.abs(dx)/400))}},{passive:true});
+function endSwipe(){if(!swipe)return;const {box,dx,horiz}=swipe;swipe=null;
+  box.style.transition="transform .2s,opacity .2s";box.style.transform="";box.style.opacity="";
+  if(horiz&&Math.abs(dx)>=50)stepBead(dx<0?1:-1)}
+$("prayBody").addEventListener("touchend",endSwipe);$("prayBody").addEventListener("touchcancel",()=>{if(swipe){swipe.box.style.transform="";swipe.box.style.opacity="";swipe=null}});
+function stepBead(dir){
+  const c=hmCounts(),slot=[...$("prayBody").querySelectorAll(".next-slot")].find(sl=>sl.innerHTML);if(!slot)return;
+  let row=slot.closest("li").querySelector(".hm-row"),n=c[row.dataset.key]||0;
+  if(dir<0&&n===0){const prev=slot.closest("li").previousElementSibling;if(!prev)return;row=prev.querySelector(".hm-row");n=c[row.dataset.key]||0}
+  try{navigator.vibrate&&navigator.vibrate(8)}catch(err){}
+  setBeads(row,Math.max(0,Math.min(DEC_N,n+dir)));
+}
 $("prayBody").addEventListener("change",e=>{if(e.target.id!=="mysterySelect")return;
   mysteryChoice={day:new Date().toDateString(),set:e.target.value};redrawKeepingPlace()});
 const FS_STEPS=[0.85,1,1.15,1.3,1.5,1.75];
