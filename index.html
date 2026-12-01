@@ -442,7 +442,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v11</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v12</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -730,7 +730,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="11";
+const APP_VERSION="12";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1230,7 +1230,7 @@ let prayCtx={kind:"daily"};
 /* Leader | All: which parts each voice says, shown in bold.
    Split prayers: the leader begins, everyone answers from the phrase given here (English, Latin).
    V. lines are the leader's, R. lines everyone's; prayers not listed are said together. */
-const ROLE_SPLIT={ourFather:["Give us","Panem nostrum"],hailMary:["Holy Mary","Sancta Maria"],gloryBe:["As it was","Sicut erat"]};
+const ROLE_SPLIT={apostlesCreed:["I believe in the Holy Spirit","Credo in Spiritum Sanctum"],ourFather:["Give us","Panem nostrum"],hailMary:["Holy Mary","Sancta Maria"],gloryBe:["As it was","Sicut erat"]};
 const ROLE_LEADER={prayerBeforeRosary:1,prayerAfterRosary0:1};
 function rh(key,text,idx){
   const t=String(text);
