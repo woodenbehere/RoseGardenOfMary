@@ -344,7 +344,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .site-foot .mail-link{display:inline-grid;place-items:center;min-width:24px;min-height:32px}
 /* Leader | All switch: the chosen voice's words in bold; parts said together are bold either way */
 .role-btn{display:inline-flex;align-items:center;gap:2px;min-height:40px;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--bg)}
-.role-btn button{border:none;background:none;font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.02em;padding:6px 10px;min-height:34px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
+.role-btn button{border:none;background:none;font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:.02em;padding:4px 12px;min-width:44px;min-height:34px;border-radius:99px;color:var(--muted);transition:background .2s,color .2s}
 .role-btn button[aria-pressed="true"]{background:var(--rose);color:#fff}
 .head-right{flex-wrap:wrap;justify-content:flex-end}
 @media (max-width:560px){.sheet-head{flex-wrap:wrap;row-gap:8px}.sheet-head .head-left{flex:1 1 100%}.sheet-head .head-right{flex:1 1 100%;justify-content:space-between}.sheet-head .head-right .close{margin-left:auto}}
@@ -442,7 +442,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v12</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v13</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -465,7 +465,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
 
 <div class="overlay" id="prayOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
-    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">The Holy Rosary</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold what the leader or everyone says"><button data-r="leader" aria-pressed="false">Leader</button><button data-r="all" aria-pressed="false">All</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">The Holy Rosary</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
     <div class="daychips" id="dayChips" role="tablist" aria-label="Choose a day of the novena" hidden></div>
     <div id="prayBody"></div>
   </div>
@@ -730,7 +730,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="12";
+const APP_VERSION="13";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1245,7 +1245,7 @@ let role="";try{const v=localStorage.getItem(LS_KEY+"-role");role=v==="leader"||
 function applyRole(){const b=$("prayBody");b.classList.toggle("role-leader",role==="leader");b.classList.toggle("role-all",role==="all");
   const rb=$("roleBtn");rb.dataset.role=role;rb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r===role))}
 function setRole(r){role=role===r?"":r;try{localStorage.setItem(LS_KEY+"-role",role)}catch(e){}applyRole();
-  toast(role==="leader"?T("Leader’s parts in bold","Partes ducis in litteris crassis"):role==="all"?T("Everyone’s parts in bold","Partes omnium in litteris crassis"):T("Leader | All off","Dux | Omnes exstinctum"))}
+  toast(role==="leader"?T("V. (leader’s) parts in bold","Partes V. in litteris crassis"):role==="all"?T("R. (everyone’s) parts in bold","Partes R. in litteris crassis"):T("V. | R. off","V. | R. exstinctum"))}
 function para(arr){return (Array.isArray(arr)?arr:[arr]).map(t=>`<p>${esc(t)}</p>`).join("")}
 let lang="en";try{lang=localStorage.getItem(LS_KEY+"-lang")==="la"?"la":"en"}catch(e){}
 const T=(en,la)=>lang==="la"?la:en;
@@ -1335,7 +1335,7 @@ function drawPrayers(){
   $("prayTitle").textContent=nov?T(`Day ${prayCtx.day} of 54`,`Dies ${prayCtx.day} ex 54`):T("The Holy Rosary","Sanctissimum Rosarium");
   const lb=$("langBtn");lb.dataset.lang=lang;lb.setAttribute("aria-label",T("Show prayers in Latin","Show prayers in English"));
   $("prayBody").lang=lang==="la"?"la":"en";
-  $("roleBtn").querySelector('[data-r="leader"]').textContent=T("Leader","Dux");$("roleBtn").querySelector('[data-r="all"]').textContent=T("All","Omnes");
+
   const dc=$("dayChips");dc.hidden=!nov;
   if(nov){dc.innerHTML=Array.from({length:NOV_DAYS},(_,i)=>`<button role="tab" aria-selected="${i+1===prayCtx.day}" class="${i+1===prayCtx.day?"sel":""} ${n&&n.days[i]?"dn":""}" data-d="${i+1}" aria-label="Day ${i+1}${n&&n.days[i]?", prayed":""}">${i+1}</button>`).join("");
     const sel=dc.querySelector(".sel");if(sel)requestAnimationFrame(()=>{dc.scrollLeft=sel.offsetLeft-dc.clientWidth/2+22})}
