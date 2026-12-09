@@ -468,7 +468,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v19</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v20</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -766,7 +766,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="19";
+const APP_VERSION="20";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1290,6 +1290,7 @@ function setPop(open){$("settingsPop").hidden=!open;$("settingsBtn").setAttribut
 $("settingsBtn").addEventListener("click",e=>{e.stopPropagation();setPop($("settingsPop").hidden)});
 document.addEventListener("click",e=>{if(!$("settingsPop").hidden&&!e.target.closest("#settingsPop,#settingsBtn"))setPop(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")setPop(false)});
+if(window.ResizeObserver)new ResizeObserver(()=>drawMeter()).observe($("rosaryMeter"));
 function para(arr){return (Array.isArray(arr)?arr:[arr]).map(t=>`<p>${esc(t)}</p>`).join("")}
 let lang="en";try{lang=localStorage.getItem(LS_KEY+"-lang")==="la"?"la":"en"}catch(e){}
 const T=(en,la)=>lang==="la"?la:en;
@@ -1464,10 +1465,11 @@ function updateNext(){
 }
 /* Rosary progress: crucifix and pendant for the introductory prayers, the centre medal for the first mystery,
    then the loop: ten Hail Mary beads for each decade, with the Our Father bead before decades 2–5. */
-// the header rosary: a rounded-square loop (drawing 78 × 40), medal at its right side, pendant and crucifix running out to the right
-let METER=makeMeter();
-function makeMeter(){
-  const a=18.5,bb=18,cx=20.5,cy=20,n=4.2,N=720,pts=[],sg=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
+// the header rosary: a rounded-rectangle loop, medal at its right side, pendant and crucifix running out to the right.
+// W = drawing width (height 40): the loop stretches sideways so the rosary fills the space on its line.
+let METER=makeMeter(78);
+function makeMeter(W){
+  const a=(W-41)/2,bb=18,cx=2+a,cy=20,n=4.2,N=720,pts=[],sg=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
   for(let k=0;k<=N;k++){const t=k/N*2*Math.PI;pts.push([cx+a*sg(Math.cos(t)),cy-bb*sg(Math.sin(t))])}
   const len=[0];for(let k=1;k<=N;k++)len.push(len[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
   const L=len[N],at=d=>{let k=1;while(k<N&&len[k]<d)k++;const f=(d-len[k-1])/((len[k]-len[k-1])||1);return [pts[k-1][0]+(pts[k][0]-pts[k-1][0])*f,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*f]};
@@ -1478,9 +1480,11 @@ function makeMeter(){
   const it=(k,x,big)=>b.push({x,y:cy,big,it:k});
   it("gb",mx+5.6,1);it("hm3",mx+9);it("hm2",mx+11.8);it("hm1",mx+14.6);it("of",mx+18.2,1);
   b.push({x:mx+22,y:cy,cross:1,it:"ap"});
-  b.path="M"+pts.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+"Z";b.mx=mx;return b}
+  b.path="M"+pts.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+"Z";b.mx=mx;b.W=W;return b}
 function drawMeter(){
   const m=$("rosaryMeter");if(!m)return;
+  const r=m.getBoundingClientRect();if(r.width&&r.height){const W=Math.max(78,Math.round(r.width/r.height*40/2)*2);
+    if(W!==METER.W){METER=makeMeter(W);m.setAttribute("viewBox",`0 0 ${W} 40`);delete m.dataset.built}}
   const c=hmCounts(),base=rowBase(prayMs()),seq=seqFor(base+"i"),ic=c[base+"i"]||0;
   const introDone=k=>{if(k.startsWith("hm")){let n=0;for(let j=0;j<ic;j++)if(seq[j]==="hm")n++;return n>=+k.slice(2)}return seq.indexOf(k)>-1&&ic>seq.indexOf(k)};
   let lit=0,tot=0;
