@@ -353,9 +353,21 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 @media (max-width:380px){.head-right .role-btn button{padding:4px 8px;min-width:36px}.head-right .fs-ctl button{width:34px}}
 #prayBody.role-leader :is(.ld,.tg),#prayBody.role-all :is(.al,.tg){font-weight:600}
 #prayBody.role-leader .al,#prayBody.role-all .ld{opacity:.72}
+/* prayer sheet header: title and close; then the rosary (fills the line) and the settings gear */
+.pray-head{flex-wrap:wrap;row-gap:4px}
+.pray-head h3{flex:1 1 auto;min-width:0}
+.pray-tools{flex:1 1 100%;display:flex;align-items:center;gap:12px;min-width:0}
+.gear-btn{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--marian);display:grid;place-items:center;padding:0;transition:transform .3s}
+.gear-btn[aria-expanded="true"]{background:var(--marian);color:var(--paper);border-color:var(--marian);transform:rotate(60deg)}
+.settings-pop{position:absolute;right:0;top:100%;margin-top:2px;z-index:6;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px rgba(10,15,25,.25);padding:6px 14px;display:flex;flex-direction:column;width:min(380px,100%)}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.set-row + .set-row{border-top:1px solid var(--line)}
+.set-label{font-family:var(--f-ui);font-size:14px;font-weight:500;display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.set-label small{font-size:12px;font-weight:400;color:var(--muted)}
+.set-row > :last-child{flex:none}
 /* small rosary in the prayer header: beads light as prayers are said */
-.rosary-meter{width:112px;height:38px;flex:none;overflow:visible}
-@media (max-width:380px){.rosary-meter{width:84px;height:29px}.head-left{column-gap:8px}}
+.rosary-meter{flex:1 1 0;min-width:72px;width:auto;height:50px;overflow:visible}
+@media (max-width:380px){.pray-tools{gap:8px}}
 .rosary-meter .ch{fill:none;stroke:var(--bud-edge);stroke-width:.45}
 .rosary-meter .bd{fill:var(--paper);stroke:var(--muted);stroke-width:.45;transition:fill .3s,stroke .3s}
 .rosary-meter .bd.on{fill:var(--rose);stroke:var(--rose-deep)}
@@ -455,7 +467,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v17</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v18</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -478,7 +490,15 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
 
 <div class="overlay" id="prayOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
-    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">The Holy Rosary</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button><svg id="rosaryMeter" class="rosary-meter" viewBox="0 0 100 34" role="img" aria-label="Rosary progress"></svg></div><div class="head-right"><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture verses"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div class="sheet-head pray-head"><h3 id="prayTitle">The Holy Rosary</h3><button class="close" id="prayClose" aria-label="Close prayers">×</button>
+      <div class="pray-tools"><svg id="rosaryMeter" class="rosary-meter" viewBox="0 0 100 34" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rosary progress"></svg><button class="gear-btn" id="settingsBtn" aria-label="Prayer settings" aria-expanded="false" aria-controls="settingsPop"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+      <div class="settings-pop" id="settingsPop" role="dialog" aria-label="Prayer settings" hidden>
+        <div class="set-row"><span class="set-label">Language<small>Prayers in English or Latin</small></span><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div>
+        <div class="set-row"><span class="set-label">Scripture verses<small id="bibleNote">Douay-Rheims or World English Bible</small></span><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture verses"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div></div>
+        <div class="set-row"><span class="set-label">Bold text<small>V. the leader’s parts, R. everyone’s</small></span><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div></div>
+        <div class="set-row"><span class="set-label">Text size<small>Prayer text</small></span><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div></div>
+      </div>
+    </div>
     <div class="daychips" id="dayChips" role="tablist" aria-label="Choose a day of the novena" hidden></div>
     <div id="prayBody"></div>
   </div>
@@ -746,7 +766,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="17";
+const APP_VERSION="18";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1264,7 +1284,13 @@ function setRole(r){role=role===r?"":r;try{localStorage.setItem(LS_KEY+"-role",r
   toast(role==="leader"?T("V. (leader’s) parts in bold","Partes V. in litteris crassis"):role==="all"?T("R. (everyone’s) parts in bold","Partes R. in litteris crassis"):T("V. | R. off","V. | R. exstinctum"))}
 /* Which Bible the Scriptural Rosary verses come from in English: Douay-Rheims or World English Bible. Latin always uses the Vulgate. */
 let bible="dr";try{bible=localStorage.getItem(LS_KEY+"-bible")==="web"?"web":"dr"}catch(e){}
-function applyBible(){const bb=$("bibleBtn");bb.hidden=lang==="la";bb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
+function applyBible(){const bb=$("bibleBtn");bb.hidden=lang==="la";$("bibleNote").textContent=lang==="la"?"Latin always uses the Vulgate":"Douay-Rheims or World English Bible";bb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
+/* Settings pop-up behind the gear: language, Scripture (DR | WEB), bold text (V. | R.), text size */
+function setPop(open){$("settingsPop").hidden=!open;$("settingsBtn").setAttribute("aria-expanded",open)}
+$("settingsBtn").addEventListener("click",e=>{e.stopPropagation();setPop($("settingsPop").hidden)});
+document.addEventListener("click",e=>{if(!$("settingsPop").hidden&&!e.target.closest("#settingsPop,#settingsBtn"))setPop(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setPop(false)});
+if(window.ResizeObserver)new ResizeObserver(()=>drawMeter()).observe($("rosaryMeter"));
 function para(arr){return (Array.isArray(arr)?arr:[arr]).map(t=>`<p>${esc(t)}</p>`).join("")}
 let lang="en";try{lang=localStorage.getItem(LS_KEY+"-lang")==="la"?"la":"en"}catch(e){}
 const T=(en,la)=>lang==="la"?la:en;
@@ -1439,9 +1465,11 @@ function updateNext(){
 }
 /* Rosary progress: crucifix and pendant for the introductory prayers, the centre medal for the first mystery,
    then the loop: ten Hail Mary beads for each decade, with the Our Father bead before decades 2–5. */
-const METER=(()=>{
+// W = drawing width (height is 34): the loop stretches so the rosary fills its line
+let METER=makeMeter(100);
+function makeMeter(W){
   // loop: a long peanut outline (pinched in the middle), lying on its side; medal at its right end, pendant and crucifix to the right
-  const cx=31.5,cy=17,R=15,e=.52,sx=1.32,N=720,pts=[];
+  const R=15,e=.52,half=(W-37.5)/2,sx=half/(R*(1+e)),cx=1.5+half,cy=17,N=720,pts=[];
   for(let k=0;k<=N;k++){const t=k/N*2*Math.PI,r=R*(1+e*Math.cos(2*t));pts.push([cx+sx*r*Math.cos(t),cy-r*Math.sin(t)*.92])}
   const len=[0];for(let k=1;k<=N;k++)len.push(len[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
   const L=len[N],at=d=>{let k=1;while(k<N&&len[k]<d)k++;const f=(d-len[k-1])/((len[k]-len[k-1])||1);return [pts[k-1][0]+(pts[k][0]-pts[k-1][0])*f,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*f]};
@@ -1452,9 +1480,11 @@ const METER=(()=>{
   const it=(k,x,big)=>b.push({x,y:cy,big,it:k});
   it("gb",mx+5.6,1);it("hm3",mx+9);it("hm2",mx+11.8);it("hm1",mx+14.6);it("of",mx+18.2,1);
   b.push({x:mx+22,y:cy,cross:1,it:"ap"});
-  b.path="M"+pts.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+"Z";b.mx=mx;return b})();
+  b.path="M"+pts.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+"Z";b.mx=mx;b.W=W;return b}
 function drawMeter(){
-  const m=$("rosaryMeter");if(!m)return;const c=hmCounts(),base=rowBase(prayMs()),seq=seqFor(base+"i"),ic=c[base+"i"]||0;
+  const m=$("rosaryMeter");if(!m)return;
+  const r=m.getBoundingClientRect();if(r.width&&r.height){const W=Math.round(Math.max(96,Math.min(230,r.width/r.height*34))/2)*2;
+    if(W!==METER.W){METER=makeMeter(W);m.setAttribute("viewBox",`0 0 ${W} 34`);delete m.dataset.built}}const c=hmCounts(),base=rowBase(prayMs()),seq=seqFor(base+"i"),ic=c[base+"i"]||0;
   const introDone=k=>{if(k.startsWith("hm")){let n=0;for(let j=0;j<ic;j++)if(seq[j]==="hm")n++;return n>=+k.slice(2)}return seq.indexOf(k)>-1&&ic>seq.indexOf(k)};
   let lit=0,tot=0;
   if(!m.dataset.built){const mx=METER.mx,y=17;let h=`<path d="${METER.path}" class="ch"/><line x1="${mx}" y1="${y}" x2="${mx+22}" y2="${y}" class="ch"/>`;
@@ -1474,7 +1504,7 @@ function redrawKeepingPlace(){
   drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
 }
 function openPrayers(ctx){prayCtx=ctx;drawPrayers();show("prayOverlay");$("prayOverlay").querySelector(".sheet").scrollTop=0}
-$("prayClose").onclick=()=>hide("prayOverlay");
+$("prayClose").onclick=()=>{setPop(false);hide("prayOverlay")};
 // when all five decade rows turn gold, the Rosary is counted (taking an icon back un-counts it)
 function finishRosary(){
   const ms=prayMs(),base=rowBase(ms);
