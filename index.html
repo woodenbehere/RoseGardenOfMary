@@ -353,12 +353,21 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 @media (max-width:380px){.head-right .role-btn button{padding:4px 8px;min-width:36px}.head-right .fs-ctl button{width:34px}}
 #prayBody.role-leader :is(.ld,.tg),#prayBody.role-all :is(.al,.tg){font-weight:600}
 #prayBody.role-leader .al,#prayBody.role-all .ld{opacity:.72}
+/* small rosary in the prayer header: beads light as prayers are said */
+.rosary-meter{width:46px;height:64px;flex:none;overflow:visible}
+.rosary-meter .ch{fill:none;stroke:var(--bud-edge);stroke-width:.45}
+.rosary-meter .bd{fill:var(--paper);stroke:var(--muted);stroke-width:.45;transition:fill .3s,stroke .3s}
+.rosary-meter .bd.on{fill:var(--rose);stroke:var(--rose-deep)}
+.rosary-meter.done .bd{fill:var(--gold);stroke:var(--gold-ink)}
+.rosary-meter.done .ch{stroke:var(--gold)}
 /* next prayer under the decade you're on */
 .next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--marian-soft);border-radius:12px;padding:10px 14px;margin:-2px 0 14px;max-width:600px}
 .next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--marian);font-weight:600}
 .next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
-.next-prayer p{margin:4px 0 0;font-size:calc(17.5px*var(--ps,1));line-height:1.6}
+.next-prayer p{margin:4px 0 0;}
+.next-prayer p + p{margin-top:8px}
+.next-prayer p{font-size:calc(17.5px*var(--ps,1));line-height:1.6}
 .next-prayer p::first-letter{color:inherit}
 /* gold for finished parts of the prayers */
 #prayBody > details.sec-done > summary{color:var(--gold-text)}
@@ -445,7 +454,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v14</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v15</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -468,7 +477,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
 
 <div class="overlay" id="prayOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="prayTitle">
-    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">The Holy Rosary</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div><div class="head-right"><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture verses"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
+    <div class="sheet-head"><div class="head-left"><h3 id="prayTitle">The Holy Rosary</h3><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button><svg id="rosaryMeter" class="rosary-meter" viewBox="0 0 44 62" role="img" aria-label="Rosary progress"></svg></div><div class="head-right"><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture verses"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div><button class="close" id="prayClose" aria-label="Close prayers">×</button></div></div>
     <div class="daychips" id="dayChips" role="tablist" aria-label="Choose a day of the novena" hidden></div>
     <div id="prayBody"></div>
   </div>
@@ -736,7 +745,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="14";
+const APP_VERSION="15";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1264,6 +1273,10 @@ function refLa(r){for(const [a,b] of LA_BOOKS)if(r.startsWith(a+" "))return b+" 
 /* Decade counter under each mystery, kept for today only:
    praying hands on a bead (Our Father), ten roses (Hail Marys), cross (Glory Be), heart (Fatima Prayer), angel (Pardon Prayer) */
 const DEC_SEQ=["of","hm","hm","hm","hm","hm","hm","hm","hm","hm","hm","gb","fp","pp"],DEC_N=DEC_SEQ.length;
+/* Introductory prayers row (key ends in "i"): Sign of the Cross, [novena: Crown of Roses offering], Prayer Before the Rosary,
+   Creed, Our Father, three Hail Marys (faith, hope, charity), Glory Be, Fatima Prayer, Pardon Prayer */
+const INTRO_SEQ=["sc","pb","ap","of","hm","hm","hm","gb","fp","pp"],NOV_INTRO_SEQ=["sc","co","pb","ap","of","hm","hm","hm","gb","fp","pp"];
+function seqFor(key){return key.endsWith("i")?(key.startsWith("n:")?NOV_INTRO_SEQ:INTRO_SEQ):DEC_SEQ}
 let hmState={day:"",c:{},rec:{}};try{hmState=JSON.parse(localStorage.getItem(LS_KEY+"-dec")||"null")||hmState}catch(e){}
 function hmCounts(){const d=new Date().toDateString();if(hmState.day!==d)hmState={day:d,c:{},rec:{}};if(!hmState.rec)hmState.rec={};return hmState.c}
 function hmSave(){try{localStorage.setItem(LS_KEY+"-dec",JSON.stringify(hmState))}catch(e){}}
@@ -1273,16 +1286,28 @@ const DEC_ICON={
   fp:`<path class="hp-o" d="M0,20 C-21,5 -21,-12 -9,-12 C-4,-12 -1,-9 0,-6 C1,-9 4,-12 9,-12 C21,-12 21,5 0,20Z"/><path class="hp-i" d="M0,-9 C-5,-14 -3,-19 0,-25 C3,-19 5,-14 0,-9Z"/>`,
   pp:`<circle class="hp-c" cx="0" cy="-17" r="5"/><path class="hp-o" d="M-2,14 C-6,0 -14,-8 -24,-12 C-22,0 -16,10 -2,14Z"/><path class="hp-o" d="M2,14 C6,0 14,-8 24,-12 C22,0 16,10 2,14Z"/><path class="hp-i" d="M0,-9 C3,-9 4,-6 4,-2 L3,12 L-3,12 L-4,-2 C-4,-6 -3,-9 0,-9Z"/>`
 };
+Object.assign(DEC_ICON,{
+  sc:`<circle class="hp-i" r="23"/><path class="hp-o" d="M-3.5,-17 h7 v10 h10 v7 h-10 v18 h-7 v-18 h-10 v-7 h10z"/>`,
+  pb:`<path class="hp-o" d="M0,-12 C-6,-17 -16,-18 -23,-15 V15 C-16,12 -6,13 0,18Z"/><path class="hp-o" d="M0,-12 C6,-17 16,-18 23,-15 V15 C16,12 6,13 0,18Z"/><path class="hp-c" d="M-17,-6 C-12,-8 -7,-8 -4,-6 M-17,1 C-12,-1 -7,-1 -4,1 M4,-6 C7,-8 12,-8 17,-6 M4,1 C7,-1 12,-1 17,1"/>`,
+  co:`<path class="hp-o" d="M-20,8 L-16,-13 L-7,-1 L0,-18 L7,-1 L16,-13 L20,8Z"/><rect class="hp-i" x="-20" y="10" width="40" height="7" rx="2"/>`,
+  ap:`<circle class="hp-c" cx="0" cy="-21" r="3.5"/><path class="hp-o" d="M-3.5,-17 h7 v9 h11 v7 h-11 v26 h-7 v-26 h-11 v-7 h11z"/><circle class="hp-i" cx="0" cy="-4.5" r="2.6"/>`
+});
 function decIcon(kind){return kind==="hm"?roseIcon():DEC_ICON[kind]}
-function decLabel(i){const k=DEC_SEQ[i];
-  return k==="of"?T("Our Father","Pater Noster"):k==="gb"?T("Glory Be","Gloria Patri"):k==="fp"?T("Fatima Prayer","Oratio Fatimae"):k==="pp"?T("Pardon Prayer","Oratio veniae"):`${T("Hail Mary","Ave Maria")} ${i}`}
-function hmRose(i,cls){
-  const gap=(i===1||i===11)?" gap":"";
-  return `<button type="button" class="hm-rose ${cls}${gap}" data-i="${i}" aria-label="${decLabel(i)}${cls?T(", prayed",", dicta"):""}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${decIcon(DEC_SEQ[i])}</svg></button>`;
+const INTRO_VIRTUES=[["faith","fidei"],["hope","spei"],["charity","caritatis"]];
+function hmNo(seq,i){let n=0;for(let j=0;j<=i;j++)if(seq[j]==="hm")n++;return n}
+function beadLabel(seq,i,withCount){const k=seq[i],intro=seq!==DEC_SEQ;
+  if(k==="hm"){const n=hmNo(seq,i);if(intro){const [en,la]=INTRO_VIRTUES[n-1];return `${T("Hail Mary","Ave Maria")}${withCount?` <span class="np-of">${T(`for ${en} · ${n} of 3`,`pro ${la} · ${n} ex 3`)}</span>`:` ${T(`for ${en}`,`pro ${la}`)}`}`}
+    return `${T("Hail Mary","Ave Maria")}${withCount?` <span class="np-of">${n} ${T("of","ex")} 10</span>`:` ${n}`}`}
+  return {of:T("Our Father","Pater Noster"),gb:T("Glory Be","Gloria Patri"),fp:T("Fatima Prayer","Oratio Fatimae"),pp:T("Pardon Prayer","Oratio veniae"),
+    sc:T("Sign of the Cross","Signum Crucis"),pb:T("Prayer Before the Rosary","Oratio ante Rosarium"),co:T("Offering of the Crown of Roses","Oblatio coronae rosarum"),ap:T("Apostles’ Creed","Symbolum Apostolorum")}[k]}
+function decLabel(i){return beadLabel(DEC_SEQ,i,false)}
+function hmRose(i,cls,seq){seq=seq||DEC_SEQ;const k=seq[i],prev=seq[i-1];
+  const gap=i>0&&((k==="hm"&&prev!=="hm")||k==="gb"||k==="of")?" gap":"";
+  return `<button type="button" class="hm-rose ${cls}${gap}" data-i="${i}" aria-label="${beadLabel(seq,i,false).replace(/<[^>]+>/g,"")}${cls?T(", prayed",", dicta"):""}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${decIcon(k)}</svg></button>`;
 }
-function hmRowInner(key){const c=hmCounts()[key]||0;let h="";for(let i=0;i<DEC_N;i++)h+=hmRose(i,i<c?(c===DEC_N?"on gold":"on"):"");return h}
+function hmRowInner(key){const c=hmCounts()[key]||0,seq=seqFor(key),N=seq.length;let h="";for(let i=0;i<N;i++)h+=hmRose(i,i<c?(c===N?"on gold":"on"):"",seq);return h}
 function hmRow(key){const c=hmCounts()[key]||0;
-  return `<div class="hm-row" data-key="${key}" role="group" aria-label="${T("Prayers said","Orationes dictae")}: ${c} / ${DEC_N}">${hmRowInner(key)}</div>`}
+  return `<div class="hm-row" data-key="${key}" role="group" aria-label="${T("Prayers said","Orationes dictae")}: ${c} / ${seqFor(key).length}">${hmRowInner(key)}</div>`}
 // the five decade rows of one Rosary share a base key
 function rowBase(ms){return prayCtx.kind==="nov"?`n:${curNov()?curNov().id:"x"}:${prayCtx.day}:`:`d:${ms.set}:`}
 function isComplete(base){const c=hmCounts();for(let k=1;k<=5;k++)if((c[base+k]||0)!==DEC_N)return false;return true}
@@ -1359,11 +1384,12 @@ function drawPrayers(){
     top=`<div class="myst-pick"><label class="label" for="mysterySelect">${T("Mysteries to pray","Mysteria oranda")}</label>
     <select id="mysterySelect">${SETS.map(k=>`<option value="${k}"${k===ms.set?" selected":""}>${setLabel(k)}</option>`).join("")}</select></div>`}
   const sec=(num,title,body,open,cls)=>`<details${cls?` class="${cls}"`:""}><summary><span class="n">${num}</span>${title}</summary><div class="prayer">${body}</div></details>`;
-  let i=1,h=intent+top+sec(i++,T("Sign of the Cross","Signum Crucis"),paraR("signOfCross",P.signOfCross),true);
-  const off=nov?novOfferings(prayCtx.day):null;
-  if(nov)h+=sec(i++,T("Offering of the Crown of Roses","Oblatio coronae rosarum"),off.crown);
-  h+=sec(i++,T("Prayer Before the Rosary","Oratio ante Rosarium"),beforeRosaryHtml(P));
-  h+=sec(i++,T("Introductory Prayers","Orationes introductoriae"),introHtml(P));
+  const off=nov?novOfferings(prayCtx.day):null,ib=rowBase(ms)+"i";
+  let i=1,h=intent+top+sec(i++,T("Introductory Prayers","Orationes introductoriae"),
+    `<p class="rub">${T("Tap each icon as you pray, or swipe the box below the icons: left for the next prayer, right to go back.","Singula signa tange dum oras, vel arcam sub signis trahe: sinistrorsum ad proximam orationem, dextrorsum retro.")}</p>${hmRow(ib)}<div class="next-slot" data-key="${ib}"></div>
+    <h4>${T("Sign of the Cross","Signum Crucis")}</h4>${paraR("signOfCross",P.signOfCross)}
+    ${nov?`<h4>${T("Offering of the Crown of Roses","Oblatio coronae rosarum")}</h4>${off.crown}`:""}
+    <h4>${T("Prayer Before the Rosary","Oratio ante Rosarium")}</h4>${beforeRosaryHtml(P)}${introHtml(P)}`,false,"intro-sec");
   h+=sec(i++,T(`The ${ms.set} Mysteries`,`Mysteria ${SET_LA[ms.set]}`),decades(ms),true,"dec-sec");
   h+=sec(i++,T("Hail, Holy Queen","Salve Regina"),paraR("hailHolyQueen",P.hailHolyQueen));
   h+=sec(i++,T("Prayer after the Rosary","Oratio post Rosarium"),paraR("prayerAfterRosary",P.prayerAfterRosary));
@@ -1376,21 +1402,22 @@ function drawPrayers(){
 }
 /* Opening a section yourself turns every section before it gold (kept for today only, per Rosary / novena day).
    The decade section also turns gold as soon as all five decades are finished. */
-let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-sec")||"null")||secState}catch(e){}
+let secState={day:"",d:{}};try{secState=JSON.parse(localStorage.getItem(LS_KEY+"-sec2")||"null")||secState}catch(e){}
 function secKey(){return prayCtx.kind==="nov"?`n:${curNov()?curNov().id:"x"}:${prayCtx.day}`:"d"}
 function secDone(){const t=new Date().toDateString();if(secState.day!==t)secState={day:t,d:{}};const k=secKey();return secState.d[k]||(secState.d[k]=[])}
-function applySecDone(){const done=secDone(),full=isComplete(rowBase(prayMs()));
-  [...$("prayBody").querySelectorAll(":scope > details")].forEach((d,i)=>d.classList.toggle("sec-done",done.includes(i+1)||(full&&d.classList.contains("dec-sec"))))}
+function rowFull(key){return (hmCounts()[key]||0)===seqFor(key).length}
+function applySecDone(){const done=secDone(),base=rowBase(prayMs()),full=isComplete(base),ifull=rowFull(base+"i");
+  [...$("prayBody").querySelectorAll(":scope > details")].forEach((d,i)=>d.classList.toggle("sec-done",done.includes(i+1)||(full&&d.classList.contains("dec-sec"))||(ifull&&d.classList.contains("intro-sec"))))}
 $("prayBody").addEventListener("click",e=>{
   const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;
   if(d.parentElement!==$("prayBody")||d.open)return;   // only when you open a section yourself
   const idx=[...$("prayBody").querySelectorAll(":scope > details")].indexOf(d)+1;if(idx<2)return;
   const done=secDone();let changed=false;for(let i=1;i<idx;i++)if(!done.includes(i)){done.push(i);changed=true}
-  if(changed){try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}applySecDone()}
+  if(changed){try{localStorage.setItem(LS_KEY+"-sec2",JSON.stringify(secState))}catch(err){}applySecDone()}
 });
-function clearSecGold(k){if(secState.d)delete secState.d[k];try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}}
+function clearSecGold(k){if(secState.d)delete secState.d[k];try{localStorage.setItem(LS_KEY+"-sec2",JSON.stringify(secState))}catch(err){}}
 // back to the original state: no lit icons, no gold, not counted
-function resetRosaryProgress(base,secK){const c=hmCounts();for(let k=1;k<=5;k++)delete c[base+k];delete hmState.rec[base];hmSave();clearSecGold(secK);
+function resetRosaryProgress(base,secK){const c=hmCounts();for(let k=1;k<=5;k++)delete c[base+k];delete c[base+"i"];delete hmState.rec[base];hmSave();clearSecGold(secK);
   if(!$("prayOverlay").hidden)redrawKeepingPlace()}
 function resetDailyPrayers(){const c=hmCounts();for(const k in c)if(k.startsWith("d:"))delete c[k];for(const k in hmState.rec)if(k.startsWith("d:"))delete hmState.rec[k];
   hmSave();clearSecGold("d");mysteryChoice=null;if(!$("prayOverlay").hidden&&prayCtx.kind==="daily")drawPrayers()}
@@ -1398,17 +1425,44 @@ function resetDailyPrayers(){const c=hmCounts();for(const k in c)if(k.startsWith
    It follows your taps: Our Father, Hail Mary 1–10, Glory Be, Fatima Prayer, Pardon Prayer, and goes away when the decade is done. */
 function updateNext(){
   const P=lang==="la"?PRAYERS_LA:PRAYERS,c=hmCounts(),slots=[...$("prayBody").querySelectorAll(".next-slot")];
-  const cur=slots.find(sl=>(c[sl.dataset.key]||0)<DEC_N);
+  const cur=slots.find(sl=>(c[sl.dataset.key]||0)<seqFor(sl.dataset.key).length);
   slots.forEach(sl=>{
     if(sl!==cur){sl.innerHTML="";return}
-    const i=c[sl.dataset.key]||0,kind=DEC_SEQ[i];
-    const title=kind==="hm"?`${T("Hail Mary","Ave Maria")} <span class="np-of">${i} ${T("of","ex")} 10</span>`:decLabel(i);
-    const pk=kind==="of"?"ourFather":kind==="hm"?"hailMary":kind==="gb"?"gloryBe":kind==="fp"?"fatima":"pardonPrayer";
-    sl.innerHTML=`<div class="next-prayer" aria-live="polite"><span class="np-label">${T("Next","Proxime")} · ${title}<span class="np-hint" aria-hidden="true">‹ ${T("swipe","trahe")} ›</span></span><p>${rh(pk,P[pk])}</p></div>`;
+    const seq=seqFor(sl.dataset.key),i=c[sl.dataset.key]||0,kind=seq[i],title=beadLabel(seq,i,true);
+    const pk={of:"ourFather",hm:"hailMary",gb:"gloryBe",fp:"fatima",pp:"pardonPrayer",ap:"apostlesCreed"}[kind];
+    let body;
+    if(kind==="sc")body=paraR("signOfCross",P.signOfCross);
+    else if(kind==="pb")body=beforeRosaryHtml(P);
+    else if(kind==="co")body=novOfferings(prayCtx.day).crown;
+    else body=`<p>${rh(pk,P[pk])}</p>`;
+    sl.innerHTML=`<div class="next-prayer" aria-live="polite"><span class="np-label">${T("Next","Proxime")} · ${title}<span class="np-hint" aria-hidden="true">‹ ${T("swipe","trahe")} ›</span></span>${body}</div>`;
   });
+  drawMeter();
+}
+/* Rosary progress: crucifix and pendant for the introductory prayers, the centre medal for the first mystery,
+   then the loop: ten Hail Mary beads for each decade, with the Our Father bead before decades 2–5. */
+const METER=(()=>{const b=[],cx=22,cy=19,r=16.5,slots=56;let s=0;const ang=k=>(90+(k+1.5)*360/slots)*Math.PI/180;
+  for(let d=1;d<=5;d++){if(d>1){const a=ang(s++);b.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),big:1,d,n:1})}
+    for(let j=1;j<=10;j++){const a=ang(s++);b.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),d,n:1+j})}}
+  const my=cy+r;b.push({x:cx,y:my+0.6,medal:1,d:1,n:1});
+  const it=(k,y,big)=>b.push({x:cx,y,big,it:k});
+  it("gb",my+4.6,1);it("hm3",my+7.6);it("hm2",my+10);it("hm1",my+12.4);it("of",my+15.6,1);
+  b.push({x:cx,y:my+21,cross:1,it:"ap"});return b})();
+function drawMeter(){
+  const m=$("rosaryMeter");if(!m)return;const c=hmCounts(),base=rowBase(prayMs()),seq=seqFor(base+"i"),ic=c[base+"i"]||0;
+  const introDone=k=>{if(k.startsWith("hm")){let n=0;for(let j=0;j<ic;j++)if(seq[j]==="hm")n++;return n>=+k.slice(2)}return seq.indexOf(k)>-1&&ic>seq.indexOf(k)};
+  let lit=0,tot=0;
+  if(!m.dataset.built){let h=`<circle cx="22" cy="19" r="16.5" class="ch"/><line x1="22" y1="36" x2="22" y2="53.5" class="ch"/>`;
+    METER.forEach((p,i)=>{h+=p.cross?`<path data-i="${i}" class="bd" d="M20.9,${p.y-5} h2.2 v2.6 h3 v2 h-3 v6 h-2.2 v-6 h-3 v-2 h3z"/>`
+      :p.medal?`<rect data-i="${i}" class="bd" x="${p.x-2.2}" y="${p.y-1.8}" width="4.4" height="3.6" rx="1.4"/>`
+      :`<circle data-i="${i}" class="bd" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${p.big?1.7:1.2}"/>`});
+    m.innerHTML=h;m.dataset.built=1}
+  METER.forEach((p,i)=>{const on=p.it?introDone(p.it):(c[base+p.d]||0)>=p.n;tot++;if(on)lit++;m.querySelector(`[data-i="${i}"]`).classList.toggle("on",on)});
+  const all=lit===tot&&isComplete(base);m.classList.toggle("done",all);
+  m.setAttribute("aria-label",T(`Rosary progress: ${lit} of ${tot} beads`,`Progressus Rosarii: ${lit} ex ${tot}`));
 }
 function bindAnother(){const f=$("finishBtn");if(f)f.onclick=finishRosary;const b=$("anotherBtn");if(b)b.onclick=()=>{
-  const base=rowBase(prayMs()),c=hmCounts();for(let k=1;k<=5;k++)delete c[base+k];delete hmState.rec[base];hmSave();secDone().length=0;try{localStorage.setItem(LS_KEY+"-sec",JSON.stringify(secState))}catch(err){}drawPrayers();
+  const base=rowBase(prayMs()),c=hmCounts();for(let k=1;k<=5;k++)delete c[base+k];delete c[base+"i"];delete hmState.rec[base];hmSave();secDone().length=0;try{localStorage.setItem(LS_KEY+"-sec2",JSON.stringify(secState))}catch(err){}drawPrayers();
   $("prayOverlay").querySelector(".sheet").scrollTo({top:0,behavior:"smooth"});toast(T("A fresh Rosary is ready","Novum Rosarium paratum est"))}}
 function redrawKeepingPlace(){
   const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
@@ -1445,12 +1499,13 @@ function checkRosary(){
 $("prayBody").addEventListener("click",e=>{
   const b=e.target.closest(".hm-rose");if(!b)return;e.preventDefault();
   const row=b.closest(".hm-row"),c=hmCounts()[row.dataset.key]||0,i=+b.dataset.i;
-  setBeads(row,(i===c-1)?c-1:Math.min(DEC_N,c+1));   // tap the newest icon to take it back; any other icon adds the next one
+  setBeads(row,(i===c-1)?c-1:Math.min(seqFor(row.dataset.key).length,c+1));   // tap the newest icon to take it back; any other icon adds the next one
 });
 function setBeads(row,nc){
   const key=row.dataset.key,counts=hmCounts(),c=counts[key]||0;
-  counts[key]=nc;hmSave();row.innerHTML=hmRowInner(key);row.closest("li").classList.toggle("dec-done",nc===DEC_N);applySecDone();updateNext();row.setAttribute("aria-label",`${T("Prayers said","Orationes dictae")}: ${nc} / ${DEC_N}`);
-  if(nc===DEC_N){[...row.children].forEach((r,j)=>{r.classList.add("pop");r.querySelector("svg").style.animationDelay=(j*40)+"ms"});toast(isComplete(key.slice(0,-1))?T("All five decades prayed. Continue with the closing prayers.","Quinque decades dictae. Perge ad orationes conclusivas."):T("Decade complete","Decas completa"))}
+  const N=seqFor(key).length,intro=key.endsWith("i"),li=row.closest("li");
+  counts[key]=nc;hmSave();row.innerHTML=hmRowInner(key);if(li)li.classList.toggle("dec-done",nc===N);applySecDone();updateNext();row.setAttribute("aria-label",`${T("Prayers said","Orationes dictae")}: ${nc} / ${N}`);
+  if(nc===N){[...row.children].forEach((r,j)=>{r.classList.add("pop");r.querySelector("svg").style.animationDelay=(j*40)+"ms"});toast(intro?T("Introductory prayers complete. Continue with the first mystery.","Orationes introductoriae completae. Perge ad primum mysterium."):isComplete(key.slice(0,-1))?T("All five decades prayed. Continue with the closing prayers.","Quinque decades dictae. Perge ad orationes conclusivas."):T("Decade complete","Decas completa"))}
   else if(nc>c){row.children[nc-1].classList.add("pop")}
   checkRosary();
 }
@@ -1467,11 +1522,13 @@ function endSwipe(){if(!swipe)return;const {box,dx,horiz}=swipe;swipe=null;
   if(horiz&&Math.abs(dx)>=50)stepBead(dx<0?1:-1)}
 $("prayBody").addEventListener("touchend",endSwipe);$("prayBody").addEventListener("touchcancel",()=>{if(swipe){swipe.box.style.transform="";swipe.box.style.opacity="";swipe=null}});
 function stepBead(dir){
-  const c=hmCounts(),slot=[...$("prayBody").querySelectorAll(".next-slot")].find(sl=>sl.innerHTML);if(!slot)return;
-  let row=slot.closest("li").querySelector(".hm-row"),n=c[row.dataset.key]||0;
-  if(dir<0&&n===0){const prev=slot.closest("li").previousElementSibling;if(!prev)return;row=prev.querySelector(".hm-row");n=c[row.dataset.key]||0}
+  const c=hmCounts(),slots=[...$("prayBody").querySelectorAll(".next-slot")];let i=slots.findIndex(sl=>sl.innerHTML);
+  if(i<0){if(dir>0)return;i=slots.length-1}
+  const rowOf=sl=>$("prayBody").querySelector(`.hm-row[data-key="${sl.dataset.key}"]`);
+  let row=rowOf(slots[i]),n=c[row.dataset.key]||0;
+  if(dir<0&&n===0){if(i===0)return;row=rowOf(slots[i-1]);n=c[row.dataset.key]||0}   // back across into the previous row
   try{navigator.vibrate&&navigator.vibrate(8)}catch(err){}
-  setBeads(row,Math.max(0,Math.min(DEC_N,n+dir)));
+  setBeads(row,Math.max(0,Math.min(seqFor(row.dataset.key).length,n+dir)));
 }
 $("prayBody").addEventListener("change",e=>{if(e.target.id!=="mysterySelect")return;
   mysteryChoice={day:new Date().toDateString(),set:e.target.value};redrawKeepingPlace()});
