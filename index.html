@@ -491,7 +491,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v30</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v31</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -792,7 +792,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="30";
+const APP_VERSION="31";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1583,7 +1583,22 @@ function redrawKeepingPlace(){
   const sh=$("prayOverlay").querySelector(".sheet"),y=sh.scrollTop,open=[...$("prayBody").querySelectorAll("details")].map(d=>d.open);
   drawPrayers();[...$("prayBody").querySelectorAll("details")].forEach((d,i)=>{if(i<open.length)d.open=open[i]});sh.scrollTop=y;
 }
-function openPrayers(ctx){prayCtx=ctx;drawPrayers();show("prayOverlay");$("prayOverlay").querySelector(".sheet").scrollTop=0}
+function openPrayers(ctx){prayCtx=ctx;drawPrayers();show("prayOverlay");$("prayOverlay").querySelector(".sheet").scrollTop=0;resumePlace()}
+/* Reopening a Rosary in progress goes straight back to where you were: that section opens and the prayer
+   you're on sits just under the header. A Rosary not yet started opens at the top; one with every prayer said opens at Finish. */
+function resumePlace(){
+  const base=rowBase(prayMs()),c=hmCounts();
+  if(!Object.keys(c).some(k=>k.startsWith(base)&&c[k]>0))return;
+  const body=$("prayBody"),sh=$("prayOverlay").querySelector(".sheet"),slot=[...body.querySelectorAll(".next-slot")].find(sl=>sl.innerHTML);
+  let t;
+  if(slot){const sec=slot.closest("#prayBody > details");if(sec)sec.open=true;t=slot.closest("li")||sec}else t=$("doneSlot");
+  if(!t)return;
+  requestAnimationFrame(()=>{
+    const top=Math.max(0,sh.scrollTop+t.getBoundingClientRect().top-sh.getBoundingClientRect().top-sh.querySelector(".sheet-head").offsetHeight-4);
+    const sp=$("praySpacer");for(let k=0;k<3;k++){const room=sh.scrollHeight-sp.offsetHeight-sh.clientHeight;sp.style.height=Math.max(0,top-room)+"px"}
+    sh.scrollTop=top;
+  });
+}
 $("prayClose").onclick=()=>{setPop(false);hide("prayOverlay")};
 // when all five decade rows turn gold, the Rosary is counted (taking an icon back un-counts it)
 function finishRosary(){
