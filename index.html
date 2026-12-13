@@ -471,7 +471,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v25</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v26</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -772,7 +772,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="25";
+const APP_VERSION="26";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1492,7 +1492,8 @@ function updateNext(){
 // W = drawing width (height 40): the loop stretches sideways so the rosary fills the space on its line.
 let METER=makeMeter(78);
 function makeMeter(W){
-  const a=(W-41)/2,bb=18,cx=2+a,cy=20,n=4.2,N=720,pts=[],sg=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
+  // the pendant (introductory prayers) gets an extra 10% of the width; its beads spread out to fill it
+  const E=0.10*W,f=1+E/22,a=(W-41-E)/2,bb=18,cx=2+a,cy=20,n=4.2,N=720,pts=[],sg=v=>Math.sign(v)*Math.pow(Math.abs(v),2/n);
   for(let k=0;k<=N;k++){const t=k/N*2*Math.PI;pts.push([cx+a*sg(Math.cos(t)),cy-bb*sg(Math.sin(t))])}
   const len=[0];for(let k=1;k<=N;k++)len.push(len[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));
   const L=len[N],at=d=>{let k=1;while(k<N&&len[k]<d)k++;const f=(d-len[k-1])/((len[k]-len[k-1])||1);return [pts[k-1][0]+(pts[k][0]-pts[k-1][0])*f,pts[k-1][1]+(pts[k][1]-pts[k-1][1])*f]};
@@ -1501,8 +1502,8 @@ function makeMeter(W){
     for(let j=1;j<=10;j++){const [x,y]=pos(s++);b.push({x,y,d,n:1+j})}}
   const mx=pts[0][0];b.cy=cy;b.push({x:mx+0.8,y:cy,medal:1,d:1,n:1});
   const it=(k,x,big)=>b.push({x,y:cy,big,it:k});
-  it("gb",mx+5.6,1);it("hm3",mx+9);it("hm2",mx+11.8);it("hm1",mx+14.6);it("of",mx+18.2,1);
-  b.push({x:mx+22,y:cy,cross:1,it:"ap"});
+  it("gb",mx+5.6*f,1);it("hm3",mx+9*f);it("hm2",mx+11.8*f);it("hm1",mx+14.6*f);it("of",mx+18.2*f,1);
+  b.push({x:mx+22*f,y:cy,cross:1,it:"ap"});b.pend=22*f;
   b.path="M"+pts.map(p=>p[0].toFixed(2)+","+p[1].toFixed(2)).join("L")+"Z";b.mx=mx;b.W=W;return b}
 function drawMeter(){
   const m=$("rosaryMeter");if(!m)return;
@@ -1511,7 +1512,7 @@ function drawMeter(){
   const c=hmCounts(),base=rowBase(prayMs()),seq=seqFor(base+"i"),ic=c[base+"i"]||0;
   const introDone=k=>{if(k.startsWith("hm")){let n=0;for(let j=0;j<ic;j++)if(seq[j]==="hm")n++;return n>=+k.slice(2)}return seq.indexOf(k)>-1&&ic>seq.indexOf(k)};
   let lit=0,tot=0;
-  if(!m.dataset.built){const mx=METER.mx,y=METER.cy;let h=`<path d="${METER.path}" class="ch"/><line x1="${mx}" y1="${y}" x2="${mx+22}" y2="${y}" class="ch"/>`;
+  if(!m.dataset.built){const mx=METER.mx,y=METER.cy;let h=`<path d="${METER.path}" class="ch"/><line x1="${mx}" y1="${y}" x2="${mx+METER.pend}" y2="${y}" class="ch"/>`;
     const k=beadSize;   // bead-size setting scales the beads, medal and crucifix
     METER.forEach((p,i)=>{h+=p.cross?`<path data-i="${i}" class="bd" transform="translate(${p.x} ${y}) scale(${k}) translate(${-p.x} ${-y})" d="M${p.x},${y-1.2} h3 v-3.4 h2.4 v3.4 h8 v2.4 h-8 v3.4 h-2.4 v-3.4 h-3z"/>`
       :p.medal?`<rect data-i="${i}" class="bd" x="${p.x-1.8*k}" y="${p.y-2.3*k}" width="${3.6*k}" height="${4.6*k}" rx="${1.4*k}"/>`
