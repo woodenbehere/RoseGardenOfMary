@@ -189,6 +189,9 @@ textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border
 @keyframes nbpulse{0%,100%{opacity:.55}50%{opacity:1}}
 .nb .nn{font-family:var(--f-ui);font-size:11px;color:var(--muted);line-height:1.2}
 .nb.next .nn{color:var(--marian);font-weight:600}
+/* the day prayed today keeps its ring (steady, not pulsing) until midnight */
+.nb.on.next svg{animation:none;filter:drop-shadow(0 0 3px var(--marian)) drop-shadow(0 0 2px var(--glow))}
+.nb.on.next .hp-o{stroke:var(--marian);stroke-width:2.6}
 .nb .st{position:absolute;top:0;right:2px;width:12px;height:12px}
 .nov-status{font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.2;margin:0}
 .nov-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
@@ -471,7 +474,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v27</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v28</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -772,7 +775,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="27";
+const APP_VERSION="28";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1003,13 +1006,19 @@ const novPhase=d=>d<=NOV_HALF?"petition":"thanksgiving";
 const phaseName=(d,la)=>novPhase(d)==="petition"?(la?"Petitio":"Petition"):(la?"Gratiarum actio":"Thanksgiving");
 function novRefl(n,i){return n&&Array.isArray(n.reflections)&&n.reflections[i]&&n.reflections[i].text?n.reflections[i]:null}
 
+// The day prayed today keeps its glowing ring until midnight; after that the ring moves on to the next day.
+function prayedTodayDay(n){
+  if(!n)return null;const t=todayK();let best=null,bt=0;
+  n.days.forEach((d,i)=>{if(d&&dk(d)===t&&new Date(d).getTime()>=bt){best=i+1;bt=new Date(d).getTime()}});
+  return best;
+}
 function drawNovCard(){
   const n=curNov(),c=$("novCard");
   if(!n){c.innerHTML=`<span class="label">54-Day Rosary Novena</span><p class="nov-status">Twenty-seven days in petition, twenty-seven in thanksgiving.</p>
     <p class="today-why" style="font-style:normal">One Rosary each day for 54 days, with the mysteries in turn: Joyful, Sorrowful, Glorious. Begin with the intention you are bringing to Our Lady.</p>
     <div><button class="btn primary" id="novStartBtn" style="width:100%">Begin a 54-Day Novena</button></div>`;
     $("novStartBtn").onclick=()=>openNew();return}
-  const nd=novNext(n),cnt=novCount(n);
+  const nd=novNext(n),cnt=novCount(n),td=prayedTodayDay(n);
   if(editing){
     c.innerHTML=`<label class="label" for="editNovIntent">Your novena intention</label><textarea id="editNovIntent">${esc(n.intention||"")}</textarea>
       <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)}</span><span><button class="link-btn" id="editCancel">Cancel</button> <button class="link-btn" id="editSave">Save</button></span></div>`;
@@ -1018,8 +1027,10 @@ function drawNovCard(){
     $("editSave").onclick=()=>{n.intention=$("editNovIntent").value.trim();editing=false;save();render();toast("Intention saved")};
     return;
   }
-  const status=nd===null?`All 54 days complete`:`Day ${nd} of 54 · ${phaseName(nd)}`;
-  const sub=nd===null?`Finished ${fmtDate(n.completedAt||n.days[53])}. Thanks be to God.`:`Today’s Rosary: the ${novSet(nd)} Mysteries${nd===NOV_HALF+1?" · thanksgiving begins today":""}`;
+  const status=nd===null?`All 54 days complete`:td?`Day ${td} of 54 prayed today`:`Day ${nd} of 54 · ${phaseName(nd)}`;
+  const sub=nd===null?`Finished ${fmtDate(n.completedAt||n.days[53])}. Thanks be to God.`
+    :td?`Thanks be to God. Day ${nd} (the ${novSet(nd)} Mysteries) comes tomorrow.`
+    :`Today’s Rosary: the ${novSet(nd)} Mysteries${nd===NOV_HALF+1?" · thanksgiving begins today":""}`;
   c.innerHTML=`<span class="label">Praying for</span>
     <p class="intent-text${n.intention?"":" empty"}">${n.intention?esc(n.intention):"No intention written yet."}</p>
     <p class="nov-status">${status}</p><p class="today-why">${esc(sub)}</p>
@@ -1027,12 +1038,13 @@ function drawNovCard(){
   $("editBtn").onclick=()=>{editing=true;drawNovCard()};
 }
 function drawNovTrack(){
+  const ring=prayedTodayDay(curNov())||novNext(curNov());   // today's day once prayed, otherwise the next day
   const n=curNov(),nd=novNext(n),t=$("novTrack");
   const half=(from,title)=>{let h="";
     for(let d=from;d<from+NOV_HALF;d++){
-      const done=n&&n.days[d-1],refl=!!(done&&novRefl(n,d-1)),next=n&&nd===d;
+      const done=n&&n.days[d-1],refl=!!(done&&novRefl(n,d-1)),next=n&&ring===d;
       const cls=["nb",done?"on":"",done&&novCount(n)===NOV_DAYS?"gold":"",next?"next":""].join(" ");
-      const lbl=`Day ${d}, ${novSet(d)} Mysteries, ${done?`prayed ${fmtDate(done)}${refl?", has a reflection":""}`:next?"next. Tap to mark prayed":"not yet prayed"}`;
+      const lbl=`Day ${d}, ${novSet(d)} Mysteries, ${done?`prayed ${dk(done)===todayK()?"today":fmtDate(done)}${refl?", has a reflection":""}`:next?"next. Tap to mark prayed":"not yet prayed"}`;
       h+=`<button class="${cls}" data-d="${d}" aria-label="${esc(lbl)}"><svg viewBox="-26 -26 52 52" aria-hidden="true">${roseIcon()}</svg><span class="nn">${d}</span>${refl?starSvg("st"):""}</button>`;
     }
     return `<div class="nov-half"><div class="intent-row"><span class="label">${title}</span><span class="meta">${n?n.days.slice(from-1,from-1+NOV_HALF).filter(Boolean).length:0} of 27</span></div><div class="nov-grid">${h}</div></div>`;};
@@ -1048,6 +1060,8 @@ function onNovBead(d){
     $("novDayUnmark").textContent=`Unmark Day ${d}`;drawNovDayRefl();show("novDayOverlay");return}
   const nd=novNext(n);
   if(d!==nd){toast(`Day ${nd} comes next`);return}
+  const td=prayedTodayDay(n);
+  if(td){confirmBox(`Day ${td} is already prayed today`,`Day ${d} would normally be prayed tomorrow. Mark Day ${d} prayed now as well?`,`Mark Day ${d}`,()=>markNovDay(n,d));return}
   markNovDay(n,d);
 }
 function markNovDay(n,d,quiet){
@@ -1088,7 +1102,7 @@ function drawNovHist(){
   }).join("");
 }
 $("novHist").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;state.currentNovenaId=b.dataset.open;editing=false;save();render();window.scrollTo({top:0,behavior:"smooth"})});
-$("novPrayBtn").onclick=()=>{const n=curNov();if(!n){openNew();return}openPrayers({kind:"nov",day:novNext(n)||NOV_DAYS})};
+$("novPrayBtn").onclick=()=>{const n=curNov();if(!n){openNew();return}openPrayers({kind:"nov",day:prayedTodayDay(n)||novNext(n)||NOV_DAYS})};
 
 let pickedJournal=null;
 function drawNewPick(){
