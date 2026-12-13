@@ -367,6 +367,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .set-label{font-family:var(--f-ui);font-size:14px;font-weight:500;display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .set-label small{font-size:12px;font-weight:400;color:var(--muted)}
 .set-row > :last-child{flex:none}
+.bead-slider{width:150px;max-width:45vw;height:32px;accent-color:var(--rose);cursor:pointer}
 /* small rosary in the prayer header: beads light as prayers are said */
 .rosary-meter{flex:1 1 0;min-width:40px;width:auto;height:48px;overflow:visible}
 @media (max-width:380px){.pray-head{gap:6px}.pray-head .gear-btn,.pray-head .close{width:40px;height:40px}}
@@ -470,7 +471,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v24</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v25</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -498,6 +499,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
         <div class="set-row"><span class="set-label">Language<small>Prayers in English or Latin</small></span><button class="lang-btn" id="langBtn" data-lang="en" aria-label="Show prayers in Latin"><span data-l="en">English</span><span data-l="la">Latin</span></button></div>
         <div class="set-row"><span class="set-label">Scripture verses<small id="bibleNote">Douay-Rheims or World English Bible</small></span><div class="role-btn bible-btn" id="bibleBtn" role="group" aria-label="Bible for the Scripture verses"><button data-b="dr" aria-pressed="true" aria-label="Douay-Rheims">DR</button><button data-b="web" aria-pressed="false" aria-label="World English Bible">WEB</button></div></div>
         <div class="set-row"><span class="set-label">Bold text<small>V. the leader’s parts, R. everyone’s</small></span><div class="role-btn" id="roleBtn" role="group" aria-label="Show in bold the versicles (V., the leader) or the responses (R., everyone)"><button data-r="leader" aria-pressed="false" aria-label="V., the leader’s parts">V.</button><button data-r="all" aria-pressed="false" aria-label="R., everyone’s parts">R.</button></div></div>
+        <div class="set-row"><span class="set-label">Bead size<small>The rosary at the top</small></span><input type="range" id="beadSize" class="bead-slider" min="1" max="2.5" step="0.1" value="1" aria-label="Bead size"></div>
         <div class="set-row"><span class="set-label">Text size<small>Prayer text</small></span><div class="fs-ctl" role="group" aria-label="Text size"><button id="fsDown" aria-label="Smaller prayer text"><span class="fs-a">a</span></button><button id="fsUp" aria-label="Larger prayer text"><span class="fs-A">A</span></button></div></div>
       </div>
     </div>
@@ -770,7 +772,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="24";
+const APP_VERSION="25";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1290,6 +1292,10 @@ function setRole(r){role=role===r?"":r;try{localStorage.setItem(LS_KEY+"-role",r
 let bible="dr";try{bible=localStorage.getItem(LS_KEY+"-bible")==="web"?"web":"dr"}catch(e){}
 function applyBible(){const bb=$("bibleBtn");bb.hidden=lang==="la";$("bibleNote").textContent=lang==="la"?"Latin always uses the Vulgate":"Douay-Rheims or World English Bible";bb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===bible))}
 /* Settings pop-up behind the gear: language, Scripture (DR | WEB), bold text (V. | R.), text size */
+/* Bead size for the header rosary (1 = normal), set with the slider in the gear menu */
+let beadSize=1;try{const v=parseFloat(localStorage.getItem(LS_KEY+"-beads"));if(v>=1&&v<=2.5)beadSize=v}catch(e){}
+$("beadSize").value=beadSize;
+$("beadSize").addEventListener("input",e=>{beadSize=+e.target.value;try{localStorage.setItem(LS_KEY+"-beads",beadSize)}catch(err){}delete $("rosaryMeter").dataset.built;drawMeter()});
 function setPop(open){$("settingsPop").hidden=!open;$("settingsBtn").setAttribute("aria-expanded",open)}
 $("settingsBtn").addEventListener("click",e=>{e.stopPropagation();setPop($("settingsPop").hidden)});
 document.addEventListener("click",e=>{if(!$("settingsPop").hidden&&!e.target.closest("#settingsPop,#settingsBtn"))setPop(false)});
@@ -1506,9 +1512,10 @@ function drawMeter(){
   const introDone=k=>{if(k.startsWith("hm")){let n=0;for(let j=0;j<ic;j++)if(seq[j]==="hm")n++;return n>=+k.slice(2)}return seq.indexOf(k)>-1&&ic>seq.indexOf(k)};
   let lit=0,tot=0;
   if(!m.dataset.built){const mx=METER.mx,y=METER.cy;let h=`<path d="${METER.path}" class="ch"/><line x1="${mx}" y1="${y}" x2="${mx+22}" y2="${y}" class="ch"/>`;
-    METER.forEach((p,i)=>{h+=p.cross?`<path data-i="${i}" class="bd" d="M${p.x},${y-1.2} h3 v-3.4 h2.4 v3.4 h8 v2.4 h-8 v3.4 h-2.4 v-3.4 h-3z"/>`
-      :p.medal?`<rect data-i="${i}" class="bd" x="${p.x-1.8}" y="${p.y-2.3}" width="3.6" height="4.6" rx="1.4"/>`
-      :`<circle data-i="${i}" class="bd" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${p.big?1.6:1.1}"/>`});
+    const k=beadSize;   // bead-size setting scales the beads, medal and crucifix
+    METER.forEach((p,i)=>{h+=p.cross?`<path data-i="${i}" class="bd" transform="translate(${p.x} ${y}) scale(${k}) translate(${-p.x} ${-y})" d="M${p.x},${y-1.2} h3 v-3.4 h2.4 v3.4 h8 v2.4 h-8 v3.4 h-2.4 v-3.4 h-3z"/>`
+      :p.medal?`<rect data-i="${i}" class="bd" x="${p.x-1.8*k}" y="${p.y-2.3*k}" width="${3.6*k}" height="${4.6*k}" rx="${1.4*k}"/>`
+      :`<circle data-i="${i}" class="bd" cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${((p.big?1.6:1.1)*k).toFixed(2)}"/>`});
     m.innerHTML=h;m.dataset.built=1}
   METER.forEach((p,i)=>{const on=p.it?introDone(p.it):(c[base+p.d]||0)>=p.n;tot++;if(on)lit++;m.querySelector(`[data-i="${i}"]`).classList.toggle("on",on)});
   const all=lit===tot&&isComplete(base);m.classList.toggle("done",all);
