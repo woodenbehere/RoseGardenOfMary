@@ -222,7 +222,7 @@ summary::-webkit-details-marker{display:none}
 summary .n{flex:none;width:28px;height:28px;border-radius:14px;border:1px solid var(--gold);color:var(--gold-ink);background:var(--gold);font-family:var(--f-ui);font-size:13px;display:grid;place-items:center}
 summary::after{content:"+";margin-left:auto;font-family:var(--f-ui);font-size:22px;color:var(--muted)}
 details[open] > summary::after{content:"–"}
-.prayer{font-size:18.5px;line-height:1.7;max-width:62ch;padding:0 2px 18px}
+.prayer{font-size:18.5px;line-height:1.7;padding:0 2px 18px}
 .prayer p{margin:0 0 .8em}
 .prayer .rub{font-family:var(--f-ui);font-size:13px;color:var(--muted);letter-spacing:.02em;line-height:1.55}
 .prayer ol{padding-left:22px;margin:0 0 .8em}
@@ -376,7 +376,7 @@ textarea.notepad{min-height:224px;line-height:32px;padding:4px 12px;margin-top:6
 .rosary-meter.done .bd{fill:var(--gold);stroke:var(--gold-ink)}
 .rosary-meter.done .ch{stroke:var(--gold)}
 /* next prayer under the decade you're on */
-.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--marian-soft);border-radius:12px;padding:10px 14px;margin:-2px 0 14px;max-width:600px}
+.next-prayer{touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--marian-soft);border-radius:12px;padding:10px 14px;margin:-2px 0 14px;max-width:none}
 .next-prayer .np-label{display:block;font-family:var(--f-ui);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--marian);font-weight:600}
 .next-prayer .np-hint{float:right;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
 .next-prayer .np-of{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
@@ -469,7 +469,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v22</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v23</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -769,7 +769,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="22";
+const APP_VERSION="23";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1426,7 +1426,7 @@ function drawPrayers(){
   const sec=(num,title,body,open,cls)=>`<details${cls?` class="${cls}"`:""}><summary><span class="n">${num}</span>${title}</summary><div class="prayer">${body}</div></details>`;
   const off=nov?novOfferings(prayCtx.day):null,ib=rowBase(ms)+"i";
   let i=1,h=intent+top+sec(i++,T("Introductory Prayers","Orationes introductoriae"),
-    `<p class="rub">${T("Tap each icon as you pray, or swipe the box below the icons: left for the next prayer, right to go back.","Singula signa tange dum oras, vel arcam sub signis trahe: sinistrorsum ad proximam orationem, dextrorsum retro.")}</p>${hmRow(ib)}<div class="next-slot" data-key="${ib}"></div>`,false,"intro-sec");   // each prayer's text shows in the swipe box
+    `${hmRow(ib)}<div class="next-slot" data-key="${ib}"></div>`,false,"intro-sec");   // each prayer's text shows in the swipe box
   h+=sec(i++,T(`The ${ms.set} Mysteries`,`Mysteria ${SET_LA[ms.set]}`),decades(ms),true,"dec-sec");
   const cb=rowBase(ms)+"c";
   h+=sec(i++,T("Closing Prayers","Orationes conclusivae"),`${hmRow(cb)}<div class="next-slot" data-key="${cb}"></div>`,false,"close-sec");   // each prayer's text shows in the swipe box
