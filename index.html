@@ -222,6 +222,7 @@ textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;border
 .nb.on.next svg{animation:none;filter:drop-shadow(0 0 3px var(--marian)) drop-shadow(0 0 2px var(--glow))}
 .nb.on.next .hp-o{stroke:var(--marian);stroke-width:2.6}
 .nb .st{position:absolute;top:0;right:2px;width:12px;height:12px}
+.nov-extra{width:100%;margin:10px 0 4px}
 .nov-status{font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.2;margin:0}
 .nov-key{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--f-ui);font-size:12px;color:var(--muted)}
 .hist-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -503,7 +504,7 @@ li.dec-done .verses,li.dec-done .verses li,li.dec-done .verses li::marker,li.dec
     </div></div>
 
   <footer class="site-foot">
-    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v36</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
+    <span>Jacoby / Parden Web Apps 2026</span><span class="sep">-</span><span id="appVersion">v37</span><span class="sep">-</span><a href="https://venmo.com/James-Parden" target="_blank" rel="noopener">Donate</a><span class="sep">-</span><a href="mailto:jdparden@gmail.com?subject=Rose%20Garden%20of%20Mary" class="mail-link" aria-label="Email jdparden@gmail.com" title="Email jdparden@gmail.com"><svg width="18" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="15" rx="2.5"/><path d="M2.5 3l9.5 7 9.5-7"/></svg></a>
   </footer>
 </div>
 
@@ -804,7 +805,7 @@ const NOVENA = {
 };
 /* ===================== end of editable section ===================== */
 
-const APP_VERSION="36";
+const APP_VERSION="37";
 const REQUIRE_PIN=true; // the blank copy sets this to false: no PIN until you choose one
 const LS_KEY="rosegarden-data", THEME_KEY="rosegarden-theme", PIN_KEY="rosegarden-pin";
 const $=id=>document.getElementById(id);
@@ -1079,15 +1080,24 @@ function drawNovCard(){
     $("editSave").onclick=()=>{n.intention=$("editNovIntent").value.trim();editing=false;save();render();toast("Intention saved")};
     return;
   }
+  // on schedule, today is day (days since the novena began + 1); diff < 0 means behind, > 0 ahead
+  const sched=Math.min(NOV_DAYS,daysBetween(dk(n.start),todayK())+1),diff=cnt-sched,dd=k=>`${k} ${k===1?"day":"days"}`;
   const status=nd===null?`All 54 days complete`:td?`Day ${td} of 54 prayed today`:`Day ${nd} of 54 · ${phaseName(nd)}`;
   const sub=nd===null?`Finished ${fmtDate(n.completedAt||n.days[53])}. Thanks be to God.`
-    :td?`Thanks be to God. Day ${nd} (the ${novSet(nd)} Mysteries) comes tomorrow.`
-    :`Today’s Rosary: the ${novSet(nd)} Mysteries${nd===NOV_HALF+1?" · thanksgiving begins today":""}`;
+    :td?(diff<0?`You’re ${dd(-diff)} behind. Pray Day ${nd} (the ${novSet(nd)} Mysteries) now to catch up.`
+        :diff>0?`Thanks be to God. You’re ${dd(diff)} ahead. Day ${nd} (the ${novSet(nd)} Mysteries) comes next.`
+        :`Thanks be to God. Day ${nd} (the ${novSet(nd)} Mysteries) comes tomorrow.`)
+    :`Today’s Rosary: the ${novSet(nd)} Mysteries${nd===NOV_HALF+1?" · thanksgiving begins today":""}${diff<-1?`. You’re ${dd(-diff-1)} behind; after this one you can pray the next day to catch up.`:""}`;
+  // once today's day is prayed: catch up (when behind) or pray ahead (when on schedule or ahead)
+  const extra=nd!==null&&td?(diff<0?`<button class="btn primary nov-extra" id="novCatchBtn">Catch up: pray Day ${nd}</button>`
+    :`<button class="btn nov-extra" id="novAheadBtn">Pray ahead: Day ${nd}</button>`):"";
   c.innerHTML=`<span class="label">Praying for</span>
     <p class="intent-text${n.intention?"":" empty"}">${n.intention?esc(n.intention):"No intention written yet."}</p>
-    <p class="nov-status">${status}</p><p class="today-why">${esc(sub)}</p>
+    <p class="nov-status">${status}</p><p class="today-why">${esc(sub)}</p>${extra}
     <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)} · ${cnt} of 54 prayed</span><button class="link-btn" id="editBtn">Edit intention</button></div>`;
   $("editBtn").onclick=()=>{editing=true;drawNovCard()};
+  if($("novCatchBtn"))$("novCatchBtn").onclick=()=>openPrayers({kind:"nov",day:nd});
+  if($("novAheadBtn"))$("novAheadBtn").onclick=()=>confirmBox(`Pray Day ${nd} ahead?`,`Day ${td} is already prayed today. Praying Day ${nd} now counts it early, so you’re covered if tomorrow is hard.`,`Pray Day ${nd}`,()=>openPrayers({kind:"nov",day:nd}));
 }
 function drawNovTrack(){
   const ring=prayedTodayDay(curNov())||novNext(curNov());   // today's day once prayed, otherwise the next day
@@ -1113,7 +1123,8 @@ function onNovBead(d){
   const nd=novNext(n);
   if(d!==nd){toast(`Day ${nd} comes next`);return}
   const td=prayedTodayDay(n);
-  if(td){confirmBox(`Day ${td} is already prayed today`,`Day ${d} would normally be prayed tomorrow. Mark Day ${d} prayed now as well?`,`Mark Day ${d}`,()=>markNovDay(n,d));return}
+  const behind=novCount(n)<Math.min(NOV_DAYS,daysBetween(dk(n.start),todayK())+1);
+  if(td&&!behind){confirmBox(`Day ${td} is already prayed today`,`Day ${d} would normally be prayed tomorrow. Mark Day ${d} prayed now as well?`,`Mark Day ${d}`,()=>markNovDay(n,d));return}
   markNovDay(n,d);
 }
 function markNovDay(n,d,quiet){
