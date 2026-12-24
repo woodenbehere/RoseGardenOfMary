@@ -10,7 +10,7 @@ The today card always names today's mysteries, and the prayers sheet starts with
 | Tuesday and Friday | Sorrowful |
 | Wednesday | Glorious |
 | Thursday | Luminous |
-| Sunday | Joyful in Advent and Christmastide, and from Epiphany to Lent; Glorious from Easter to Advent |
+| Sunday | Joyful in Advent and Christmastide (into January, until Epiphany), and from Epiphany to Lent; Glorious from Easter to Advent |
 | Every day from Ash Wednesday to Holy Saturday | Sorrowful |
 
 It returns the set and the reason, in English and Latin ("said on Wednesdays", "said daily during Lent"), which the today card shows under the name.

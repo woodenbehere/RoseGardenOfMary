@@ -13,6 +13,7 @@ The small helpers everything else uses:
 - **`novNext(n)`**: the first day not yet prayed (days are prayed in order), or `null` when all 54 are.
 - **`novSet(d)`**: the mysteries for day `d`, cycling Joyful, Sorrowful, Glorious.
 - **`novPhase(d)`** and **`phaseName(d, la)`**: petition for days 1–27, thanksgiving after, and their names in English or Latin.
+- **`novSched(n)`**: where you'd be on schedule today: Day 1 on the day Day 1 was prayed, Day 2 the day after, and so on, at most 54. Before Day 1 is prayed it counts from the day the novena was begun. Counting from Day 1 means a novena begun late one evening and started the next morning isn't a day behind from the start.
 - **`novRefl(n, i)`**: day `i + 1`'s reflection, if it has one.
 
 @@ prayedTodayDay
@@ -22,7 +23,7 @@ The small helpers everything else uses:
 **`drawNovCard()`**: with no novena yet, an invitation and **Begin a 54-Day Novena**. While editing, a box for the intention. Otherwise:
 
 @@ drawNovCard / const sched
-**Behind, on schedule, or ahead.** `sched` is where you'd be on schedule: days since the novena began, plus one, at most 54. `diff` is the days prayed minus that: below zero is behind, above zero ahead.
+**Behind, on schedule, or ahead.** `sched` is where you'd be on schedule ([[novSched]]). `diff` is the days prayed minus that: below zero is behind, above zero ahead.
 
 - `status`: "All 54 days complete", "Day 8 of 54 prayed today", or "Day 9 of 54 · Petition".
 - `sub`, the line under it: thanks and what comes next; how many days behind or ahead; "thanksgiving begins today" on day 28.

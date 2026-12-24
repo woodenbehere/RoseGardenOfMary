@@ -37,11 +37,15 @@ for (let i = 0; i < 10000 && !found; i++) {
 print(`Every possible PIN tried in ${Date.now() - t0} ms: it was ${found}.`);
 ```
 
-That's the right trade for this app: it keeps a curious family member out without any risk of losing your prayers to a lost key. Real protection of the data comes from the phone's own lock screen.
+That's the right trade for this app: it keeps a curious family member out without any risk of losing your prayers to a lost key. Real protection of the data comes from the phone's own lock screen. The app says as much when you create a PIN: you'll enter it each time you open the page, "so others using this phone can't open your prayers here."
+
+Encrypting the data wouldn't change this: with a 4-digit PIN as the key, the encryption could be undone just as quickly by trying all 10,000.
 
 ## Backups
 
-Your prayers live only on this phone. **Save a backup** downloads everything as a small file; **Restore a backup** on a new phone (or after clearing) puts it all back ([[app/0620-backup.js]]). It replaces what's there rather than merging. A browser can delete a website's storage when the phone runs short of space, and installing the app to the home screen makes that much less likely; at start-up the app also asks the browser to keep its data (`navigator.storage.persist()`).
+Your prayers live only on this phone. **Save a backup** downloads everything as a small file; **Restore a backup** on a new phone (or after clearing) puts it all back ([[app/0620-backup.js]]). It replaces what's there rather than merging, so if there's history on the phone it asks first, saying how many Rosaries, novenas and reflections are in the backup and on the phone.
+
+Once there are a week's worth of prayers, a note under the mode switch suggests saving a backup, and again whenever it's been 30 days since the last one. **Later** puts it off for a week ([[app/0625-backup-reminder.js]]). A browser can delete a website's storage when the phone runs short of space, and installing the app to the home screen makes that much less likely; at start-up the app also asks the browser to keep its data (`navigator.storage.persist()`).
 
 ## Installing
 

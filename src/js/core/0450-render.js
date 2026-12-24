@@ -34,4 +34,5 @@ function render() {
     $('novPrayBtn').textContent = n && novNext(n) === null ? 'Novena Prayers' : 'Today’s Novena Rosary';
   }
   drawBadges();
+  drawBackupNote();
 }

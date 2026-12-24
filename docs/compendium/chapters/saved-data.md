@@ -31,6 +31,7 @@ Settings, and today's progress through the prayers, are kept under their own key
 | `rosegarden-data-sec3` | Which sections of the prayers sheet are gold today ([[secDone]]). |
 | `rosegarden-data-mode` | Daily Rosary or 54-Day Novena. |
 | `rosegarden-data-lang`, `-bible`, `-role`, `-fs`, `-beads` | English or Latin, the Bible, V. or R. in bold, text size, bead size. |
+| `rosegarden-data-backup` | When the last backup was saved, and whether the reminder was put off. Kept out of the backup itself. |
 | `rosegarden-theme` | Auto, Light or Dark. |
 | `rosegarden-pin` | The PIN, as a salt and a hash (never the digits themselves). |
 
@@ -44,7 +45,7 @@ Streaks, totals, the calendar's colours and the achievements are **worked out fr
 
 ## Backup and restore
 
-**Save a backup** writes `state` as a file named `rose-garden-backup-YYYY-MM-DD.json` ([[app/0620-backup.js]]). **Restore** reads such a file and **replaces** everything with it (it doesn't merge). Settings and the PIN aren't in the backup; they belong to the phone.
+**Save a backup** writes `state` as a file named `rose-garden-backup-YYYY-MM-DD.json` ([[app/0620-backup.js]]). **Restore** reads such a file and **replaces** everything with it (it doesn't merge), after asking, and saying what each holds. A note under the mode switch reminds you to back up when it's been a month ([[app/0625-backup-reminder.js]]). Settings and the PIN aren't in the backup; they belong to the phone.
 
 ## Clearing
 

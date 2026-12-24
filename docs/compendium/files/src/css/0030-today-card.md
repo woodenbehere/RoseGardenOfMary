@@ -13,4 +13,4 @@ Today's set in the display serif, and the reason in italic under it.
 **The four set buttons**, four equal columns. Unprayed, their emblems are grey outlines; `sug` (today's suggestion) gets a blue outline and the word "Today"; `prayed` fills the emblem with rose and gives it a soft glow. In dark mode the "Prayed" text uses the lighter rose.
 
 @@ ".count-text {"
-The count beside the roses, the gentle note, and **the buttons**: `btn` with its `primary` (Marian blue), `rose` and `gold` versions, and the row they sit in.
+The count beside the roses, and the gentle note (`note`), a soft gold panel also used for the novena's note and the backup reminder.

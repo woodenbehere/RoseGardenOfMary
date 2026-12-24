@@ -36,6 +36,3 @@ And the rest: a cross in a circle for the Sign of the Cross, an open book for th
 
 @@ currentIntention
 **`currentIntention()`**: the novena's intention in a novena, otherwise the daily one. **`beforeRosaryHtml(P)`** puts it inside the Prayer Before the Rosary, where the booklet says "Here mention your request".
-
-@@ introHtml
-**`introHtml(P)`**: every introductory prayer written out in full. Since the introductory prayers became a row with the swipe box, nothing calls it any more; it's listed under unused functions in [Optimizations & corrections](#/issues).

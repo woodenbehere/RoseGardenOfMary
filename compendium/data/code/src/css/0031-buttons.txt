@@ -1,0 +1,38 @@
+/* The app's buttons (primary, rose, gold), the row they sit in, and the small sync line */
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.btn {
+  min-height: 54px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--f-ui);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 14px;
+  line-height: 1.25;
+}
+.btn.primary {
+  background: var(--marian);
+  border-color: var(--marian);
+  color: var(--paper);
+}
+.btn.rose {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+.btn.gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+}
+.sync {
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}

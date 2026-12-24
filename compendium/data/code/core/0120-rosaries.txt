@@ -61,8 +61,6 @@ function stats() {
     sets,
   };
 }
-const setName = (s, la) => (la ? `Mysteria ${SET_LA[s]}` : `${s} Mysteries`);
-
 /* ---------- shared rose icon (the same rose used for the Hail Marys) ---------- */
 function roseIcon() {
   let o = '',

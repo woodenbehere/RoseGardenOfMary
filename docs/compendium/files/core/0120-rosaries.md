@@ -24,9 +24,6 @@ Everything about the list of Rosaries in `state.rosaries`. The streak counting i
 
 It also returns `m` (from `byDay`) and `days` (the prayed days in order), which the calendar and notes reuse.
 
-@@ setName
-**`setName(set, la)`**: "Joyful Mysteries" or "Mysteria Gaudiosa".
-
 @@ roseIcon
 **`roseIcon()`**: the rose drawn for every Hail Mary, and in many other places. Five large petals (`hp-o`, outer) are ellipses rotated 72° apart; five smaller ones (`hp-i`, inner) sit between them, turned a further 36°; and a curl (`hp-c`) at the centre. The colours come from the stylesheet through those classes, so the same rose can be pink, gold, or an empty grey bud. Try changing it in [[welcome|the first live example]].
 

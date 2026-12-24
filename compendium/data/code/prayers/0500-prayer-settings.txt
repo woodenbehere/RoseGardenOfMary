@@ -102,9 +102,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setPop(false);
 });
 if (window.ResizeObserver) new ResizeObserver(() => drawMeter()).observe($('rosaryMeter'));
-function para(arr) {
-  return (Array.isArray(arr) ? arr : [arr]).map(t => `<p>${esc(t)}</p>`).join('');
-}
 let lang = 'en';
 try {
   lang = localStorage.getItem(LS_KEY + '-lang') === 'la' ? 'la' : 'en';

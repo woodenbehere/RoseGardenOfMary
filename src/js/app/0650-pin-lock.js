@@ -48,7 +48,11 @@ function lock(mode) {
       'Enter your PIN to permanently delete every Rosary, novena, reflection, intention and achievement.',
       true
     );
-  else setLockText('Create a 4-digit PIN', 'You’ll enter it each time you open this page.');
+  else
+    setLockText(
+      'Create a 4-digit PIN',
+      'You’ll enter it each time you open this page, so others using this phone can’t open your prayers here.'
+    );
 }
 function unlock() {
   document.body.classList.remove('locked');

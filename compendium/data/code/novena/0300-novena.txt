@@ -16,6 +16,12 @@ const novSet = d => NOV_SETS[(d - 1) % 3];
 const novPhase = d => (d <= NOV_HALF ? 'petition' : 'thanksgiving');
 const phaseName = (d, la) =>
   novPhase(d) === 'petition' ? (la ? 'Petitio' : 'Petition') : la ? 'Gratiarum actio' : 'Thanksgiving';
+// where you'd be on schedule today: counted from the day Day 1 was prayed (from the day the novena was begun until then),
+// so a novena begun late one evening and started the next morning isn't a day behind from the start
+function novSched(n) {
+  const from = n.days[0] ? dk(n.days[0]) : dk(n.start);
+  return Math.min(NOV_DAYS, Math.max(1, daysBetween(from, todayK()) + 1));
+}
 function novRefl(n, i) {
   return n && Array.isArray(n.reflections) && n.reflections[i] && n.reflections[i].text ? n.reflections[i] : null;
 }
@@ -64,8 +70,8 @@ function drawNovCard() {
     };
     return;
   }
-  // on schedule, today is day (days since the novena began + 1); diff < 0 means behind, > 0 ahead
-  const sched = Math.min(NOV_DAYS, daysBetween(dk(n.start), todayK()) + 1),
+  // diff < 0 means behind schedule, > 0 ahead
+  const sched = novSched(n),
     diff = cnt - sched,
     dd = k => `${k} ${k === 1 ? 'day' : 'days'}`;
   const status =
@@ -152,7 +158,7 @@ function onNovBead(d) {
     return;
   }
   const td = prayedTodayDay(n);
-  const behind = novCount(n) < Math.min(NOV_DAYS, daysBetween(dk(n.start), todayK()) + 1);
+  const behind = novCount(n) < novSched(n);
   if (td && !behind) {
     confirmBox(
       `Day ${td} is already prayed today`,

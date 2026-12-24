@@ -17,7 +17,5 @@ The comment gives the schedule from the prayer booklet, which [[mysteriesFor]] f
 **`mysteriesFor(date)`**: the set for a day, and why, in English and Latin.
 
 - First, from Ash Wednesday (46 days before Easter) up to, but not including, Easter Sunday: the Sorrowful, every day.
-- On Sundays: the Joyful from the First Sunday of Advent to the year's end, and from January to Lent; otherwise the Glorious.
+- On Sundays: the Joyful in Advent and Christmastide (from the First Sunday of Advent into January, until Epiphany on January 6) and from Epiphany to Lent, each with its own reason; otherwise the Glorious.
 - Other days by the weekday list: Monday Joyful, Tuesday Sorrowful, Wednesday Glorious, Thursday Luminous, Friday Sorrowful, Saturday Joyful.
-
-One small slip: a Sunday between New Year's Day and Epiphany gets the right mysteries (Joyful) but its reason reads "from Epiphany until Lent". It's listed under [Optimizations & corrections](#/issues).

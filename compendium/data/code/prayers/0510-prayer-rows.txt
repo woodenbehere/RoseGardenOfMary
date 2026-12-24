@@ -105,9 +105,6 @@ function beadLabel(seq, i, withCount) {
     jm: T('Jesus, Mary, and Joseph', 'Iesu, Maria, Ioseph'),
   }[k];
 }
-function decLabel(i) {
-  return beadLabel(DEC_SEQ, i, false);
-}
 function hmRose(i, cls, seq) {
   seq = seq || DEC_SEQ;
   const k = seq[i],
@@ -145,20 +142,4 @@ function beforeRosaryHtml(P) {
       ? T(`(Here mention your request: “${esc(it)}”)`, `(Hic petitionem tuam commemora: “${esc(it)}”)`)
       : T('(Here mention your request.)', '(Hic petitionem tuam commemora.)');
   return `<p class="ld">${esc(P.prayerBeforeRosary[0])} <em style="color:var(--muted)">${req}</em> ${esc(P.prayerBeforeRosary[1])}</p>`;
-}
-function introHtml(P) {
-  return `<h4>${T('Apostles’ Creed', 'Symbolum Apostolorum')}</h4><p>${rh('apostlesCreed', P.apostlesCreed)}</p>
-    <h4>${T('Our Father', 'Pater Noster')}</h4><p>${rh('ourFather', P.ourFather)}</p>
-    ${[
-      ['faith', 'fidei'],
-      ['hope', 'spei'],
-      ['charity (love)', 'caritatis (amoris)'],
-    ]
-      .map(
-        ([en, la]) =>
-          `<h4>${T('Hail Mary', 'Ave Maria')} <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">${T(`for an increase in ${en}`, `pro augmento ${la}`)}</span></h4><p>${rh('hailMary', P.hailMary)}</p>`
-      )
-      .join('')}
-    <h4>${T('Glory Be', 'Gloria Patri')}</h4><p>${rh('gloryBe', P.gloryBe)}</p>
-    <h4>${T('Fatima Prayer', 'Oratio Fatimae')}</h4><p>${rh('fatima', P.fatima)}</p><h4>${T('Pardon Prayer', 'Oratio veniae')}</h4><p>${rh('pardonPrayer', P.pardonPrayer)}</p>`;
 }

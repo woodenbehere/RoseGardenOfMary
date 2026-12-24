@@ -37,9 +37,6 @@ The stylesheet bolds `ld`, `al` or both, depending on the V. | R. setting. Text 
 
 A `ResizeObserver` redraws the header rosary whenever its space changes size (turning the phone, unfolding it).
 
-@@ para
-**`para(arr)`**: paragraphs with no V. or R. marking.
-
 @@ lang
 **`lang`**: `'en'` or `'la'`, saved. **`T(en, la)`** returns whichever matches, and is used for every short label in the sheet. **`SET_LA`** names the sets in Latin.
 

@@ -10,4 +10,4 @@ See [[drawing-the-screen|Drawing the home screen]].
 **`setMode(m)`** saves the new mode, leaves any half-finished editing of an intention, and redraws. The two buttons of the mode switch call it.
 
 @@ render
-**`render()`** redraws the home screen. It sets `data-mode` on the page's `<body>` (the stylesheet shows only that mode's cards), marks which mode button is pressed, then calls each card's draw function. The novena's main button changes to "Novena Prayers" once all 54 days are prayed, since there's no "today's" Rosary left. Achievements are in both modes, so [[drawBadges]] runs either way.
+**`render()`** redraws the home screen. It sets `data-mode` on the page's `<body>` (the stylesheet shows only that mode's cards), marks which mode button is pressed, then calls each card's draw function. The novena's main button changes to "Novena Prayers" once all 54 days are prayed, since there's no "today's" Rosary left. Achievements are in both modes, so [[drawBadges]] runs either way, and so does the backup reminder ([[drawBackupNote]]).

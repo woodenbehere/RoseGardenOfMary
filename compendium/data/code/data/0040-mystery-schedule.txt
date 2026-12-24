@@ -37,7 +37,8 @@ function mysteriesFor(date) {
   if (t >= ash && t < easter)
     return { set: 'Sorrowful', why: 'said daily during Lent', whyLa: 'cotidie tempore Quadragesimae dicuntur' };
   if (wd === 0) {
-    if (t >= advent)
+    // Advent and Christmastide: from the First Sunday of Advent to the end of the year, and on into January until Epiphany
+    if (t >= advent || (t.getMonth() === 0 && t.getDate() < 6))
       return {
         set: 'Joyful',
         why: 'said on the Sundays of Advent and Christmas',

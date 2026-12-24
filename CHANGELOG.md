@@ -2,6 +2,16 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v40 — 2026-12-23
+
+- **Restoring a backup asks first**, saying how many Rosaries, novenas and reflections are in the backup and on the phone, unless the phone has no history yet.
+- **A backup reminder** under the mode switch, once there's a week's worth of prayers and whenever it's been 30 days since the last backup. **Later** puts it off for a week.
+- **The 54-Day Novena's schedule counts from the day Day 1 was prayed**, so a novena begun late one evening isn't a day behind the next morning.
+- **Sundays from New Year's to Epiphany** give the Christmastide reason for the Joyful Mysteries.
+- **Creating a PIN** says what it's for: keeping others using this phone from opening your prayers here.
+- Four functions nothing used are removed; the button styles have their own file.
+- The Code Compendium is updated for all of it.
+
 ## v39 — 2026-12-23
 
 - The **Code Compendium** (`compendium/`): every line of the app explained, in 7 parts and 18 chapters, with 12 live examples you can edit and run, screenshots beside the code, search, and a list of 7 improvements found while writing it. It installs as its own app, with a CC seal on the crowned M.

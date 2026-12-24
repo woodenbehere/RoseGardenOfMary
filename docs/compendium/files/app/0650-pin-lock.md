@@ -20,6 +20,8 @@ Read the PIN section of [[pin-backup-offline|The PIN, backups, installing and wo
 @@ lock
 **`lock(mode)`**: shows the lock screen. Every pop-up is closed, and the page behind is made `inert`, so it can't be tapped or reached with a keyboard or screen reader. **Cancel** is shown only where backing out makes sense, and **Forgot PIN?** only when unlocking.
 
+When creating a PIN, the message says what it's for: "You'll enter it each time you open this page, so others using this phone can't open your prayers here." That's what it does, and all it claims (see the chapter on what it does and doesn't protect).
+
 **`unlock()`** puts the page back.
 
 @@ bad

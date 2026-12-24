@@ -44,9 +44,11 @@ The day prayed today keeps its **glowing ring until midnight**, rather than the 
 A missed day doesn't break the novena: you pick up where you left off. But it's good to know where you stand, so [[drawNovCard]] compares the days prayed with where you'd be **on schedule**:
 
 ```
-on schedule today = days since the novena began + 1      (at most 54)
+on schedule today = days since Day 1 was prayed + 1      (at most 54)
 difference        = days prayed − on schedule
 ```
+
+Until Day 1 is prayed, the count starts from the day the novena was begun. Counting from Day 1 means a novena begun late one evening and started the next morning isn't behind from the start ([[novSched]]).
 
 - Below zero, you're **behind**. Once today's day is prayed, a **Catch up: pray Day N** button appears, so a second Rosary today can make up a missed day.
 - At zero or above, a **Pray ahead: Day N** button appears instead (it asks first), for when you know tomorrow will be hard.
@@ -57,14 +59,15 @@ Catching up works one day at a time, so a long gap can be made up over several d
 id: catch-up
 title: Behind, on schedule, or ahead
 kind: rules
-show: daysBetween
+show: novSched
 inputs: Missed a day = 0 | On schedule = 1 | One ahead = 2
-ideas: Begin the novena 30 days ago | Mark only 3 days prayed
+ideas: Count from the day the novena was begun instead: change `n.days[0] ? dk(n.days[0]) : dk(n.start)` to `dk(n.start)` | Begin it 30 days ago
 ---
-const today = todayK(), start = addDays(today, -7);       // begun a week ago: today is Day 8 on schedule
+const today = todayK(), day1 = addDays(today, -7);       // Day 1 prayed a week ago: today is Day 8 on schedule
 const prayed = [7, 8, 9][input];
-const sched = Math.min(54, daysBetween(start, today) + 1), diff = prayed - sched;
-print(`Begun ${start}. On schedule today is Day ${sched}; ${prayed} days are prayed.`);
+const n = { start: addDays(today, -8) + 'T23:00:00', days: Array.from({ length: 54 }, (_, i) => (i < prayed ? addDays(day1, i) + 'T09:00:00' : null)) };
+const sched = novSched(n), diff = prayed - sched;
+print(`Begun the evening of ${n.start.slice(0, 10)}, Day 1 prayed ${day1}. On schedule today is Day ${sched}; ${prayed} days are prayed.`);
 print(diff < 0 ? `${-diff} day behind: once today's day is prayed, "Catch up: pray Day ${prayed + 1}" appears.`
   : diff > 0 ? `${diff} day ahead: "Pray ahead: Day ${prayed + 1}" is offered.`
   : `On schedule: "Pray ahead: Day ${prayed + 1}" is offered once today's is prayed.`);

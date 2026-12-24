@@ -9,7 +9,7 @@ The page the app is built into. The build puts the stylesheets where it says `/*
 **The head**: the phone-friendly viewport (`viewport-fit=cover` lets the page reach under the notch, and the stylesheet pads it back), the manifest and icons for installing, Marian blue for the browser's bar, the iPhone's home-screen title "Rose Garden", and a tiny stylesheet that applies before anything else (so `hidden` always hides, even before the main styles load). Then the three Google Fonts.
 
 @@ "<div class="wrap">"
-**The page itself**: the header (eyebrow, title, and the Install, lock, journal and theme buttons), the mode switch, and two columns of cards. Every card of both modes is here; `only-daily` and `only-novena` say which mode each belongs to. Most cards are empty `<section>`s with an id, for a draw function to fill. The stats card and the achievements card have their headings written in.
+**The page itself**: the header (eyebrow, title, and the Install, lock, journal and theme buttons), the mode switch, the backup reminder ([[drawBackupNote]]), and two columns of cards. Every card of both modes is here; `only-daily` and `only-novena` say which mode each belongs to. Most cards are empty `<section>`s with an id, for a draw function to fill. The stats card and the achievements card have their headings written in.
 
 @@ "<footer class="site-foot">"
 **The footer**: "Jacoby / Parden Web Apps 2026", the version, Donate (Venmo) and the envelope (email), then Save a backup, Restore a backup, Change PIN and Clear history.
