@@ -1,6 +1,6 @@
 /* Code Compendium service worker: the app shell is kept offline; data is served from the cache and refreshed in the
    background. BUILD changes whenever the compendium is rebuilt (tools/compendium.mjs writes it), which clears old caches. */
-const BUILD = 'v40-30bd3e6bd1';
+const BUILD = 'v40-7254e09ffc';
 const CACHE = 'compendium-' + BUILD;
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'try.js', 'vendor/acorn.js', 'manifest.webmanifest', 'img/icon-192.png', 'data/book.json', 'data/symbols.json', 'data/shots.json', 'data/search.json'];
 self.addEventListener('install', e => {

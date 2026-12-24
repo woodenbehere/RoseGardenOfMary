@@ -1,4 +1,4 @@
-/* Code Compendium for Rose Garden of Mary.
+/* Code Compendium: the viewer. Everything particular to an app comes from its data (BOOK.app).
    A small single-page app: the address after # says what to show (#/file/novena/0300-novena?L=12), each view is built
    from the JSON in data/, and code is coloured in the browser the way VS Code colours it. */
 'use strict';
@@ -299,8 +299,9 @@ V.home = () => {
   setCrumbs([]);
   const T = BOOK.totals;
   const last = store.get('last', null);
-  let h = `<section class="hero"><h1>Rose Garden of Mary<br><span style="color:var(--gold)">Code Compendium</span></h1>
-    <p class="lede" style="margin:8px 0 0">Every part of the app's code, explained: how a Rosary is prayed bead by bead, how the days, streaks and the 54-Day Novena are kept, how the rosary in the header is drawn, and every file of the rest. Built from the app's own source, version <span class="v">${BOOK.version}</span>.</p>
+  const A = BOOK.app || {};
+  let h = `<section class="hero"><h1>${esc(A.name || '')}<br><span style="color:var(--gold)">Code Compendium</span></h1>
+    <p class="lede" style="margin:8px 0 0">${esc(A.lede || 'Every part of the app\'s code, explained.')} Built from the app's own source, version <span class="v">${BOOK.version}</span>.</p>
     <div class="stats"><span><b>${T.files}</b>files</span><span><b>${T.lines.toLocaleString()}</b>lines</span><span><b>${BOOK.functions.toLocaleString()}</b>functions</span><span><b>${T.explained}%</b>explained</span></div>
     <div class="btnrow">${last ? `<a class="btn primary" href="${esc(last.r)}">Continue: ${esc(last.t)}</a>` : `<a class="btn primary" href="#/chapter/welcome">Start reading</a>`}<a class="btn" href="#/search">Search</a><a class="btn" href="#/issues">Optimizations list</a></div></section>`;
   h += `<div class="grid">`;
@@ -546,7 +547,7 @@ V.search = async (_, q) => {
     ['x', 'In the code'],
   ];
   let kind = q.t || 'all';
-  main.innerHTML = `<h1>Search</h1><input type="search" id="q" placeholder="A function, a file, a word… (e.g. makeMeter, streak, novena)" value="${esc(q.q || '')}" autofocus>
+  main.innerHTML = `<h1>Search</h1><input type="search" id="q" placeholder="A function, a file, a word…${BOOK.app && BOOK.app.searchExample ? ` (e.g. ${esc(BOOK.app.searchExample)})` : ''}" value="${esc(q.q || '')}" autofocus>
     <div class="chips">${kinds.map(([k, t]) => `<button data-k="${k}" class="${k === kind ? 'on' : ''}">${t}</button>`).join('')}</div><div id="res"></div>`;
   const input = $('#q');
   const run = async () => {

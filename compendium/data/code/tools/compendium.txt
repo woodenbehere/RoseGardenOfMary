@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Builds the Code Compendium: a companion PWA in compendium/ that explains every file of Rose Garden of Mary.
+/* Builds the Code Compendium: a companion PWA in compendium/ that explains every file of the app.
+   The app's name, its version pattern, its project files and the credits come from docs/compendium/compendium.json.
 
    What it reads
      src/js/**            the app's code (every file, every function)
@@ -84,30 +85,24 @@ const lineOf = (src, pos) => {
 const fileId = p => p.replace(/^src\/js\//, '').replace(/\.(m?js|css|html|py|json|webmanifest|md|yml)$/, '');
 
 /* ---------- 1. the game's files ---------- */
-const version = (read(path.join(ROOT, 'sw.js')).match(/rosegarden-(v[\d.]+)/) || [, '?'])[1];
+/* docs/compendium/compendium.json: what's particular to this app (see the skill's references for every field) */
+const CFG = JSON.parse(read(path.join(DOCS, 'compendium.json')));
+const VERSION_RE = new RegExp(CFG.version || 'v(\\d+)');
+const version = (read(path.join(ROOT, 'sw.js')).match(VERSION_RE) || [, '?'])[1];
 const GAME = jsFiles().map(f => ({ abs: f, p: rel(f), code: fs.readFileSync(f, 'utf8'), lang: 'js', game: true }));
-const OTHER = [
-  ['src/index.template.html', 'html', 'The page the app is built into: head and all the markup'],
-  ...fs
-    .readdirSync(path.join(ROOT, 'src', 'css'))
-    .filter(f => /^\d{4}-.*\.css$/.test(f))
-    .sort()
-    .map(f => ['src/css/' + f, 'css', '']),
-  ['sw.js', 'js', 'The service worker: works offline, and picks up new versions'],
-  ['manifest.webmanifest', 'json', 'The web app manifest: name, colours and icons for installing'],
-  ['src/types/app.d.ts', 'js', 'Shapes of the saved data, for the editor'],
-  ['tools/build.mjs', 'js', 'Builds index.html (and the standalone copies) from src/'],
-  ['tools/version.mjs', 'js', 'Bumps the version'],
-  ['tools/codemap.mjs', 'js', 'Writes CODEMAP.md and the list of global names'],
-  ['tools/smoke.mjs', 'js', 'The smoke test: walks through the app in a real browser'],
-  ['tools/compendium.mjs', 'js', 'Builds this compendium'],
-  ['tools/tries.mjs', 'js', 'Finds the app code each live example needs'],
-  ['tools/try-check.js', 'js', 'Runs every live example in a real browser'],
-  ['tools/compendium-shots.py', 'py', "Copies the smoke test's screenshots into the compendium"],
-  ['eslint.config.mjs', 'js', 'Linter settings'],
-  ['package.json', 'json', 'Scripts and development packages'],
-  ['.github/workflows/check.yml', 'yml', 'The GitHub check run on every push'],
-]
+/* project files shown beside the app's code; "dir/*.ext" lists every numbered file in that folder */
+const OTHER = (CFG.files || [])
+  .flatMap(([p, lang, title]) => {
+    const m = p.match(/^(.*)\/\*(\.\w+)$/);
+    if (!m) return [[p, lang, title]];
+    const dir = path.join(ROOT, m[1]);
+    if (!fs.existsSync(dir)) return [];
+    return fs
+      .readdirSync(dir)
+      .filter(f => /^\d{4}-/.test(f) && f.endsWith(m[2]))
+      .sort()
+      .map(f => [m[1] + '/' + f, lang, title]);
+  })
   .filter(([p]) => fs.existsSync(path.join(ROOT, p)))
   .map(([p, lang, title]) => ({ abs: path.join(ROOT, p), p, code: read(path.join(ROOT, p)), lang, title, game: false }));
 const FILES = [...GAME, ...OTHER];
@@ -382,7 +377,7 @@ for (const F of FILES) {
     b.end = i + 1 < blocks.length ? blocks[i + 1].line - 1 : F.lines.length;
     const key = `${F.p}::${b.spec}`;
     /* the version number changes every release; it shouldn't make the explanation of the line holding it need review */
-    b.hash = sha(F.lines.slice(b.line - 1, b.end).map(s => s.trimEnd().replace(/rosegarden-v\d+/g, 'rosegarden-vN')).join('\n'));
+    b.hash = sha(F.lines.slice(b.line - 1, b.end).map(s => s.trimEnd().replace(new RegExp(VERSION_RE.source, 'g'), 'VERSION')).join('\n'));
     if (ACCEPT && (ACCEPT === 'all' || F.p.includes(ACCEPT))) review[key] = b.hash;
     if (!(key in review)) review[key] = b.hash; /* a new explanation is written against today's code */
     b.stale = review[key] !== b.hash;
@@ -524,6 +519,7 @@ const totals = { files: FILES.length, lines: FILES.reduce((s, F) => s + F.lines.
 totals.explained = Math.round((FILES.reduce((s, F) => s + (F.doc ? F.doc.cover * F.lines.length : 0), 0) / totals.lines) * 1000) / 10;
 put('book.json', {
   version,
+  app: { name: CFG.app, lede: CFG.lede, searchExample: CFG.searchExample },
   ids: FILES.map(F => fileId(F.p)),
   totals,
   functions: [...DEFS.values()].filter(d => d.k === 'function').length,
@@ -646,6 +642,37 @@ for (const [name, s] of outFiles) {
 fs.writeFileSync(path.join(DOCS, 'review.json'), JSON.stringify(Object.fromEntries(Object.entries(review).sort()), null, 1) + '\n');
 /* the app's offline list: bump its cache whenever the data changes */
 const dataHash = sha([...outFiles.values(), ...['index.html', 'app.js', 'try.js', 'app.css'].map(f => read(path.join(ROOT, 'compendium', f)) || '')].join('\n'));
+/* the compendium page's title, description and credits, and its manifest, from compendium.json */
+{
+  const ip = path.join(ROOT, 'compendium', 'index.html');
+  const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const credits = `<footer class="credits">${e(CFG.app)} · Code Compendium · ${e(CFG.credits || '')} ·
+  <a href="mailto:${e(CFG.email)}">${e(CFG.email)}</a> ·
+  <a href="https://venmo.com/${e(CFG.venmo)}" target="_blank" rel="noopener">Donate (Venmo @${e(CFG.venmo)})</a></footer>`;
+  let h = read(ip);
+  h = h
+    .replace(/<title>[^<]*<\/title>/, `<title>Code Compendium · ${e(CFG.app)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="Every line of ${e(CFG.app)}, explained.">`)
+    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="${e(CFG.background || '#16141d')}">`)
+    .replace(/<footer class="credits">[\s\S]*?<\/footer>/, credits);
+  fs.writeFileSync(ip, h);
+  const man = {
+    name: `${CFG.app}: Code Compendium`,
+    short_name: CFG.short || 'Compendium',
+    description: `Every line of ${CFG.app}, explained.`,
+    start_url: './',
+    scope: './',
+    display: 'standalone',
+    background_color: CFG.background || '#16141d',
+    theme_color: CFG.background || '#16141d',
+    icons: [
+      { src: 'img/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { src: 'img/icon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: 'img/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  };
+  fs.writeFileSync(path.join(ROOT, 'compendium', 'manifest.webmanifest'), JSON.stringify(man, null, 2) + '\n');
+}
 const swPath = path.join(ROOT, 'compendium', 'sw.js');
 const sw = read(swPath);
 if (sw) fs.writeFileSync(swPath, sw.replace(/const BUILD = '[^']*'/, `const BUILD = '${version}-${dataHash}'`));
