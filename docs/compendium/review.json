@@ -261,7 +261,7 @@
  "tools/build.mjs::\"export function version(\"": "a9d8d30a2c",
  "tools/build.mjs::\"function standalone(\"": "b72d30181f",
  "tools/build.mjs::^": "3218869a6c",
- "tools/codemap.mjs::\"const byFolder\"": "d33311587d",
+ "tools/codemap.mjs::\"const byFolder\"": "9725a23d05",
  "tools/codemap.mjs::^": "6162f31b8a",
  "tools/compendium-shots.py::^": "f56a7fe7ee",
  "tools/compendium.mjs::\"/* ---------- 1.\"": "0fdde96676",

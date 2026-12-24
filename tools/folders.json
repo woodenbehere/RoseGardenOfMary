@@ -1,0 +1,10 @@
+{
+  "data": "the words: prayers, Latin, mysteries, Bible verses, the day-by-day schedule, novena offerings",
+  "core": "setup, saved data, dates, the Rosary list, and render() which redraws the home screen",
+  "daily": "the Daily Rosary home screen: today card, intention, notes, stats, calendar",
+  "novena": "the 54-Day Novena mode",
+  "achievements": "achievements and their medals",
+  "prayers": "the prayers sheet: rows of icons, next-prayer box, header rosary, swipe and controller",
+  "ui": "shared pieces: confirm box, reflections, overlays, toast, petals, theme",
+  "app": "backup, intentions journal, install button, PIN lock, offline support"
+}

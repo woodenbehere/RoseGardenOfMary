@@ -4,10 +4,13 @@
 'use strict';
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+/* every app's compendium is on the same site (woodenbehere.github.io), so they share localStorage: each keeps its
+   settings and edited examples under its own folder's name, e.g. "cc:/RoseGardenOfMary/compendium/:try.first-edit" */
+const NS = 'cc:' + new URL('.', location.href).pathname + ':';
 const store = {
   get(k, d) {
     try {
-      const v = localStorage.getItem('cc.' + k);
+      const v = localStorage.getItem(NS + k);
       return v == null ? d : JSON.parse(v);
     } catch (e) {
       return d;
@@ -15,7 +18,7 @@ const store = {
   },
   set(k, v) {
     try {
-      localStorage.setItem('cc.' + k, JSON.stringify(v));
+      localStorage.setItem(NS + k, JSON.stringify(v));
     } catch (e) {}
   },
 };
