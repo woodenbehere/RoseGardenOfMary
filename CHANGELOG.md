@@ -2,6 +2,12 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v39 — 2026-12-23
+
+- The **Code Compendium** (`compendium/`): every line of the app explained, in 7 parts and 18 chapters, with 12 live examples you can edit and run, screenshots beside the code, search, and a list of 7 improvements found while writing it. It installs as its own app, with a CC seal on the crowned M.
+- The app's service worker leaves the compendium to its own service worker.
+- A few files split where they held more than their name said (the header rosary, start-up, three stylesheets). The built app is unchanged apart from the version.
+
 ## v38 — 2026-12-23
 
 - The code is now laid out for VS Code: `src/` holds one file per feature, the prayer texts and Bible verses sit in `src/js/data/`, and `index.html` is built from them (minified). Nothing changes in the app itself: the built script is identical to v37's.

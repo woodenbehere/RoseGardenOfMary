@@ -1,0 +1,199 @@
+/* The 54-Day Novena: the 54 roses, the ring on today's day, the card, and the list of novenas */
+/* 54-day novena tracker */
+.nov-half {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nov-half + .nov-half {
+  margin-top: 8px;
+}
+.nov-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 2px;
+}
+.nb {
+  position: relative;
+  border: none;
+  background: none;
+  padding: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+}
+.nb svg {
+  width: 100%;
+  max-width: 38px;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+.nb .hp-o,
+.nb .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 1.8;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.nb .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.nb.on .hp-o {
+  fill: var(--rose);
+  stroke: var(--rose-deep);
+}
+.nb.on .hp-i {
+  fill: var(--rose-light);
+  stroke: var(--rose-deep);
+}
+.nb.on .hp-c {
+  stroke: var(--rose-deep);
+}
+.nb.on.gold .hp-o {
+  fill: var(--gold);
+  stroke: var(--rose-light);
+  stroke-width: 3;
+}
+.nb.on.gold .hp-i {
+  fill: #e8cc84;
+  stroke: var(--rose-light);
+  stroke-width: 2.6;
+}
+.nb.on.gold .hp-c {
+  stroke: var(--rose-light);
+}
+.nb.on svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.nb.next svg {
+  animation: nbpulse 2.4s ease-in-out infinite;
+}
+.nb.next .hp-o {
+  stroke: var(--marian);
+  stroke-width: 2.4;
+}
+@keyframes nbpulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.nb .nn {
+  font-family: var(--f-ui);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.nb.next .nn {
+  color: var(--marian);
+  font-weight: 600;
+}
+/* the day prayed today keeps its ring (steady, not pulsing) until midnight */
+.nb.on.next svg {
+  animation: none;
+  filter: drop-shadow(0 0 3px var(--marian)) drop-shadow(0 0 2px var(--glow));
+}
+.nb.on.next .hp-o {
+  stroke: var(--marian);
+  stroke-width: 2.6;
+}
+.nb .st {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+}
+.nov-extra {
+  width: 100%;
+  margin: 10px 0 4px;
+}
+.nov-status {
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+.nov-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  color: var(--muted);
+}
+.hist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.hist-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 2px;
+  border-top: 1px solid var(--line);
+}
+.hist-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.hist-body {
+  flex: 1;
+  min-width: 0;
+}
+.hist-intent {
+  font-family: var(--f-display);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bud);
+  overflow: hidden;
+  margin: 6px 0 2px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--rose);
+  border-radius: 3px;
+}
+.chip {
+  display: inline-block;
+  font-family: var(--f-ui);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--marian-soft);
+  color: var(--marian);
+  margin-right: 6px;
+}
+.chip.done {
+  background: var(--rose);
+  color: #fff;
+}
+.empty-hist {
+  color: var(--muted);
+  font-style: italic;
+  font-size: 16px;
+}

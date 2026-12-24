@@ -1,29 +1,4 @@
-/* prayers written in lines (St. Joseph): centered, each line kept whole where it fits and wrapped evenly where it doesn’t */
-.prayer p.lines {
-  text-align: center;
-}
-.prayer p.lines span {
-  display: block;
-  text-wrap: balance;
-}
-.intent-insert {
-  color: var(--marian);
-  font-style: italic;
-}
-.site-foot a {
-  color: var(--marian);
-  text-decoration: none;
-  font-weight: 500;
-}
-.site-foot a:hover {
-  text-decoration: underline;
-}
-.site-foot .mail-link {
-  display: inline-grid;
-  place-items: center;
-  min-width: 24px;
-  min-height: 32px;
-}
+/* The V. | R. and DR | WEB buttons, the sheet header on narrow screens, and the bold voice */
 /* Leader | All switch: the chosen voice's words in bold; parts said together are bold either way */
 .role-btn {
   display: inline-flex;
@@ -107,6 +82,3 @@
 #prayBody.role-all .ld {
   opacity: 0.72;
 }
-#prayOverlay .sheet {
-  height: 92%;
-} /* steady height, so the page doesn't resize as sections open and close */

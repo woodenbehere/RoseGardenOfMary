@@ -1,0 +1,36 @@
+/* Gold for a day with all four sets of mysteries: the set buttons and the roses on the today card */
+.set-picks.all4 .set-pick.prayed {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+}
+.set-picks.all4 .set-pick.prayed .hp-o {
+  fill: var(--gold);
+  stroke: #8a6a1c;
+}
+.set-picks.all4 .set-pick.prayed .hp-i {
+  fill: #f3dd95;
+  stroke: #8a6a1c;
+}
+.set-picks.all4 .set-pick.prayed .hp-c {
+  stroke: var(--gold);
+}
+.set-picks.all4 .set-pick.prayed svg {
+  filter: drop-shadow(0 0 4px var(--gold));
+}
+.set-picks.all4 .set-pick.prayed .sp-state {
+  color: var(--gold-text) !important;
+}
+.today-count.all4 .roses .hp-o {
+  fill: var(--gold);
+  stroke: #8a6a1c;
+}
+.today-count.all4 .roses .hp-i {
+  fill: #f3dd95;
+  stroke: #8a6a1c;
+}
+.today-count.all4 .roses .hp-c {
+  stroke: #8a6a1c;
+}
+.today-count.all4 .roses svg {
+  filter: drop-shadow(0 0 3px var(--gold));
+}

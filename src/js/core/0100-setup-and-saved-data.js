@@ -1,5 +1,4 @@
 /* Setup: version, PIN setting, storage keys, small helpers, and loading the saved data */
-/* ===================== end of editable section ===================== */
 
 const APP_VERSION = '@@VERSION@@'; // filled in by the build from VERSION in sw.js
 const REQUIRE_PIN = true; // the blank copy sets this to false: no PIN until you choose one

@@ -1,0 +1,84 @@
+/* The V. | R. and DR | WEB buttons, the sheet header on narrow screens, and the bold voice */
+/* Leader | All switch: the chosen voice's words in bold; parts said together are bold either way */
+.role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.role-btn button {
+  border: none;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  min-width: 44px;
+  min-height: 34px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.role-btn button[aria-pressed='true'] {
+  background: var(--rose);
+  color: #fff;
+}
+.bible-btn button {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 9px;
+  min-width: 40px;
+}
+.bible-btn button[aria-pressed='true'] {
+  background: var(--marian);
+  color: var(--paper);
+}
+.head-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (max-width: 560px) {
+  .sheet-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .sheet-head .head-left {
+    flex: 1 1 100%;
+    padding-right: 52px;
+  }
+  .sheet-head .head-right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .sheet-head .head-right .close {
+    position: absolute;
+    top: 6px;
+    right: 0;
+  }
+}
+@media (max-width: 380px) {
+  .head-right .role-btn button {
+    padding: 4px 8px;
+    min-width: 36px;
+  }
+  .head-right .fs-ctl button {
+    width: 34px;
+  }
+}
+#prayBody.role-leader :is(.ld, .tg),
+#prayBody.role-all :is(.al, .tg) {
+  font-weight: 600;
+}
+#prayBody.role-leader .al,
+#prayBody.role-all .ld {
+  opacity: 0.72;
+}

@@ -236,8 +236,3 @@ setInterval(() => {
     render();
   }
 }, 60000);
-evalBadges(false);
-render();
-if (pinRec || REQUIRE_PIN) lock();
-else unlock();
-$('noJsNote').hidden = true;

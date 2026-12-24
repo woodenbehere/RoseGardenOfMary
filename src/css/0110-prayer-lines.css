@@ -1,0 +1,12 @@
+/* prayers written in lines (St. Joseph): centered, each line kept whole where it fits and wrapped evenly where it doesn’t */
+.prayer p.lines {
+  text-align: center;
+}
+.prayer p.lines span {
+  display: block;
+  text-wrap: balance;
+}
+.intent-insert {
+  color: var(--marian);
+  font-style: italic;
+}

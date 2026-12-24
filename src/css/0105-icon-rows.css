@@ -1,0 +1,80 @@
+/* The rows of prayer icons in the prayers sheet, and how they light and pop */
+.hm-row {
+  display: flex;
+  gap: 2px;
+  margin: 6px 0 10px;
+  max-width: 600px;
+}
+.hm-rose.gap {
+  margin-left: 5px;
+}
+.hm-rose {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: 1;
+  max-width: 40px;
+  padding: 1px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hm-rose svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hm-rose .hp-o,
+.hm-rose .hp-i {
+  fill: transparent;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  transition:
+    fill 0.35s,
+    stroke 0.35s;
+}
+.hm-rose .hp-c {
+  fill: none;
+  stroke: var(--bud-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.hm-rose.on .hp-o {
+  fill: var(--rose);
+  stroke: var(--rose-deep);
+}
+.hm-rose.on .hp-i {
+  fill: var(--rose-light);
+  stroke: var(--rose-deep);
+}
+.hm-rose.on .hp-c {
+  stroke: var(--rose-deep);
+}
+.hm-rose.gold .hp-o {
+  fill: var(--gold);
+  stroke: var(--rose-light);
+  stroke-width: 3;
+}
+.hm-rose.gold .hp-i {
+  fill: #e8cc84;
+  stroke: var(--rose-light);
+  stroke-width: 2.6;
+}
+.hm-rose.gold .hp-c {
+  stroke: var(--rose-light);
+}
+.hm-rose.on svg {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.hm-rose.pop svg {
+  animation: hmpop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.3);
+}
+@keyframes hmpop {
+  0% {
+    transform: scale(0.5) rotate(-30deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}

@@ -1,0 +1,150 @@
+{
+ "390-dark-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-1-home": {
+  "caption": "Home on a first visit: Daily Rosary, nothing prayed yet (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2-praying": {
+  "caption": "Praying: the Introductory Prayers row, the next-prayer box, and the rosary in the header (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-2b-settings": {
+  "caption": "The settings pop-up behind the gear: language, Bible, bold voice, bead size, text size (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-3-latin": {
+  "caption": "The same place in Latin (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-4-novena": {
+  "caption": "Praying the 54-Day Novena: the day chips and the novena offering (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-5-novena-home": {
+  "caption": "The 54-Day Novena home, just begun (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-6-history": {
+  "caption": "Home with 40 days of history: streak, calendar (gold = all four mysteries), achievements (iPhone, dark)",
+  "files": []
+ },
+ "390-dark-7-novena-history": {
+  "caption": "A 54-Day Novena on day 21, and the medals (iPhone, dark)",
+  "files": []
+ },
+ "390-light-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (iPhone, light)",
+  "files": [
+   "app/0650",
+   "0100-pin-lock.css"
+  ]
+ },
+ "390-light-1-home": {
+  "caption": "Home on a first visit: Daily Rosary, nothing prayed yet (iPhone, light)",
+  "files": [
+   "daily/0200",
+   "daily/0210",
+   "0030-today-card.css"
+  ]
+ },
+ "390-light-2-praying": {
+  "caption": "Praying: the Introductory Prayers row, the next-prayer box, and the rosary in the header (iPhone, light)",
+  "files": [
+   "prayers/0510",
+   "prayers/0520",
+   "prayers/0540",
+   "prayers/0550",
+   "0120-prayer-header.css",
+   "0130-next-prayer-and-gold.css",
+   "0105-icon-rows.css"
+  ]
+ },
+ "390-light-2b-settings": {
+  "caption": "The settings pop-up behind the gear: language, Bible, bold voice, bead size, text size (iPhone, light)",
+  "files": [
+   "prayers/0500",
+   "prayers/0594"
+  ]
+ },
+ "390-light-3-latin": {
+  "caption": "The same place in Latin (iPhone, light)",
+  "files": [
+   "data/0020",
+   "prayers/0500"
+  ]
+ },
+ "390-light-4-novena": {
+  "caption": "Praying the 54-Day Novena: the day chips and the novena offering (iPhone, light)",
+  "files": [
+   "novena/0300",
+   "data/0050"
+  ]
+ },
+ "390-light-5-novena-home": {
+  "caption": "The 54-Day Novena home, just begun (iPhone, light)",
+  "files": [
+   "novena/0300",
+   "0070-novena-tracker.css"
+  ]
+ },
+ "390-light-6-history": {
+  "caption": "Home with 40 days of history: streak, calendar (gold = all four mysteries), achievements (iPhone, light)",
+  "files": [
+   "daily/0220",
+   "daily/0230",
+   "achievements/0400",
+   "core/0120",
+   "0040-stats.css",
+   "0050-calendar.css",
+   "0060-achievements.css",
+   "0051-all-four-gold.css",
+   "0052-calendar"
+  ]
+ },
+ "390-light-7-novena-history": {
+  "caption": "A 54-Day Novena on day 21, and the medals (iPhone, light)",
+  "files": [
+   "novena/0300",
+   "achievements/0400"
+  ]
+ },
+ "884-light-0-pin": {
+  "caption": "The PIN screen, first visit: create a 4-digit PIN (unfolded, light)",
+  "files": []
+ },
+ "884-light-1-home": {
+  "caption": "Home on a first visit: Daily Rosary, nothing prayed yet (unfolded, light)",
+  "files": []
+ },
+ "884-light-2-praying": {
+  "caption": "Praying: the Introductory Prayers row, the next-prayer box, and the rosary in the header (unfolded, light)",
+  "files": []
+ },
+ "884-light-2b-settings": {
+  "caption": "The settings pop-up behind the gear: language, Bible, bold voice, bead size, text size (unfolded, light)",
+  "files": []
+ },
+ "884-light-3-latin": {
+  "caption": "The same place in Latin (unfolded, light)",
+  "files": []
+ },
+ "884-light-4-novena": {
+  "caption": "Praying the 54-Day Novena: the day chips and the novena offering (unfolded, light)",
+  "files": []
+ },
+ "884-light-5-novena-home": {
+  "caption": "The 54-Day Novena home, just begun (unfolded, light)",
+  "files": []
+ },
+ "884-light-6-history": {
+  "caption": "Home with 40 days of history: streak, calendar (gold = all four mysteries), achievements (unfolded, light)",
+  "files": []
+ },
+ "884-light-7-novena-history": {
+  "caption": "A 54-Day Novena on day 21, and the medals (unfolded, light)",
+  "files": []
+ }
+}

@@ -1,0 +1,4 @@
+/* The prayers sheet keeps one height */
+#prayOverlay .sheet {
+  height: 92%;
+} /* steady height, so the page doesn't resize as sections open and close */
