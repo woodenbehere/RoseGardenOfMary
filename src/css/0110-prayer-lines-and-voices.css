@@ -1,0 +1,112 @@
+/* prayers written in lines (St. Joseph): centered, each line kept whole where it fits and wrapped evenly where it doesn’t */
+.prayer p.lines {
+  text-align: center;
+}
+.prayer p.lines span {
+  display: block;
+  text-wrap: balance;
+}
+.intent-insert {
+  color: var(--marian);
+  font-style: italic;
+}
+.site-foot a {
+  color: var(--marian);
+  text-decoration: none;
+  font-weight: 500;
+}
+.site-foot a:hover {
+  text-decoration: underline;
+}
+.site-foot .mail-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 32px;
+}
+/* Leader | All switch: the chosen voice's words in bold; parts said together are bold either way */
+.role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px;
+  background: var(--bg);
+}
+.role-btn button {
+  border: none;
+  background: none;
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+  min-width: 44px;
+  min-height: 34px;
+  border-radius: 99px;
+  color: var(--muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.role-btn button[aria-pressed='true'] {
+  background: var(--rose);
+  color: #fff;
+}
+.bible-btn button {
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 9px;
+  min-width: 40px;
+}
+.bible-btn button[aria-pressed='true'] {
+  background: var(--marian);
+  color: var(--paper);
+}
+.head-right {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (max-width: 560px) {
+  .sheet-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .sheet-head .head-left {
+    flex: 1 1 100%;
+    padding-right: 52px;
+  }
+  .sheet-head .head-right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .sheet-head .head-right .close {
+    position: absolute;
+    top: 6px;
+    right: 0;
+  }
+}
+@media (max-width: 380px) {
+  .head-right .role-btn button {
+    padding: 4px 8px;
+    min-width: 36px;
+  }
+  .head-right .fs-ctl button {
+    width: 34px;
+  }
+}
+#prayBody.role-leader :is(.ld, .tg),
+#prayBody.role-all :is(.al, .tg) {
+  font-weight: 600;
+}
+#prayBody.role-leader .al,
+#prayBody.role-all .ld {
+  opacity: 0.72;
+}
+#prayOverlay .sheet {
+  height: 92%;
+} /* steady height, so the page doesn't resize as sections open and close */

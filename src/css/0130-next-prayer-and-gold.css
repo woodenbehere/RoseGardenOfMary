@@ -1,0 +1,86 @@
+/* next prayer under the decade you're on */
+.prayer ol > li > .next-slot {
+  margin-left: -22px;
+} /* span the full width, centred, not just the list's indent */
+.next-prayer {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--marian-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: -2px 0 14px;
+  max-width: none;
+}
+.next-prayer .np-label {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--marian);
+  font-weight: 600;
+}
+.next-prayer .np-hint {
+  float: right;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+.next-prayer .np-of {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--muted);
+}
+.next-prayer p {
+  margin: 4px 0 0;
+}
+.next-prayer p + p {
+  margin-top: 8px;
+}
+.next-prayer p {
+  font-size: calc(17.5px * var(--ps, 1));
+  line-height: 1.6;
+}
+.next-prayer p::first-letter {
+  color: inherit;
+}
+/* gold for finished parts of the prayers */
+#prayBody > details.sec-done > summary {
+  color: var(--gold-text);
+}
+#prayBody > details.sec-done > summary .n {
+  background: var(--gold);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--gold);
+}
+#prayBody > details.sec-done > .prayer,
+#prayBody > details.sec-done > .prayer :is(p, li, h4, strong, em, span, summary, ol) {
+  color: var(--gold-text) !important;
+  transition: color 0.4s;
+}
+li.dec-done details.myst > summary strong,
+li.dec-done details.myst > summary em {
+  color: var(--gold-text) !important;
+  transition: color 0.4s;
+}
+li.dec-done::marker {
+  color: var(--gold-text);
+  font-weight: 600;
+}
+li.dec-done .verses,
+li.dec-done .verses li,
+li.dec-done .verses li::marker,
+li.dec-done .verses .ref {
+  color: var(--gold-text) !important;
+  transition: color 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
