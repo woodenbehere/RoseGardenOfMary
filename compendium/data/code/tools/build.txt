@@ -102,7 +102,7 @@ function standalone(html, blank) {
     .replace(/href="icons\/([\w-]+\.png)"/g, (m, f) => `href="${icon(f)}"`);
   if (blank) {
     const before = s;
-    s = s.replace(/const REQUIRE_PIN\s*=\s*!0|const REQUIRE_PIN\s*=\s*true/, 'const REQUIRE_PIN=false');
+    s = s.replace(/\bREQUIRE_PIN\s*=\s*(?:!0|true)/, 'REQUIRE_PIN=false'); // minified, it may read REQUIRE_PIN=!0 in a list of consts
     if (s === before) throw new Error('blank copy: REQUIRE_PIN not found');
   }
   return s;

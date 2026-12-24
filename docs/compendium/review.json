@@ -257,7 +257,7 @@
  "tools/build.mjs::\"export const page =\"": "8941c42d8c",
  "tools/build.mjs::\"export function numbered(\"": "9669f1bdee",
  "tools/build.mjs::\"export function version(\"": "a9d8d30a2c",
- "tools/build.mjs::\"function standalone(\"": "5b5866a4b4",
+ "tools/build.mjs::\"function standalone(\"": "b72d30181f",
  "tools/build.mjs::^": "3218869a6c",
  "tools/codemap.mjs::\"const byFolder\"": "d33311587d",
  "tools/codemap.mjs::^": "6162f31b8a",
