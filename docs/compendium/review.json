@@ -274,7 +274,7 @@
  "tools/smoke.mjs::\"const server\"": "f61f524908",
  "tools/smoke.mjs::\"for (const width of\"": "e899a37d7a",
  "tools/smoke.mjs::^": "0b962707dc",
- "tools/tries.mjs::\"function freeNames\"": "e869616a9f",
+ "tools/tries.mjs::\"function freeNames\"": "01ef90c471",
  "tools/tries.mjs::^": "271e308aa4",
  "tools/try-check.js::^": "54b8d1d760",
  "tools/version.mjs::^": "84227d91c7",

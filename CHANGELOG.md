@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## Tools — 2026-12-24 (app unchanged, still v40)
+
+- The compendium's live examples can now use classes and nested names like `A.b.c` (ported from APC Mastery's copy of the tools).
+
 ## v40 — 2026-12-23
 
 - **Restoring a backup asks first**, saying how many Rosaries, novenas and reflections are in the backup and on the phone, unless the phone has no history yet.

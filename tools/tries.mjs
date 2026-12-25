@@ -136,7 +136,7 @@ export function indexGame(GAME, acorn) {
         if (st.type === 'FunctionDeclaration' || st.type === 'ClassDeclaration') {
           const key = (ns ? ns + '.' : '') + st.id.name;
           if (!D.has(key))
-            D.set(key, { key, name: st.id.name, ns, fn: st.type === 'FunctionDeclaration', text: F.code.slice(st.start, st.end), shown: shownOf(lead(st), st.end), init: null, names: [st.id.name], free: freeNames(st), order: at, p: F.p, l: st.loc.start.line });
+            D.set(key, { key, name: st.id.name, ns, fn: st.type === 'FunctionDeclaration', cls: st.type === 'ClassDeclaration', text: F.code.slice(st.start, st.end), shown: shownOf(lead(st), st.end), init: null, names: [st.id.name], free: freeNames(st), order: at, p: F.p, l: st.loc.start.line });
         } else if (st.type === 'VariableDeclaration') {
           for (const d of st.declarations) {
             const names = [];
@@ -168,8 +168,10 @@ export function indexGame(GAME, acorn) {
             const key = x.left.name + '@' + path.basename(F.p).slice(0, 4);
             if (!D.has(key)) D.set(key, { key, name: key, ns: null, fn: false, assign: S, text: S.text, shown: shownOf(lead(st), st.end), names: [], free: S.free, order: at, p: F.p, l: st.loc.start.line });
           }
-          if (x && x.type === 'AssignmentExpression' && x.operator === '=' && x.left.type === 'MemberExpression' && !x.left.computed && x.left.object.type === 'Identifier') {
-            const key = x.left.object.name + '.' + x.left.property.name;
+          /* any dotted name (A.b, A.b.c), so nested exports can be shown too */
+          const dotted = n => (n.type === 'Identifier' ? n.name : n.type === 'MemberExpression' && !n.computed && n.property.type === 'Identifier' && dotted(n.object) ? dotted(n.object) + '.' + n.property.name : null);
+          if (x && x.type === 'AssignmentExpression' && x.operator === '=' && x.left.type === 'MemberExpression' && dotted(x.left)) {
+            const key = dotted(x.left);
             if (!D.has(key)) D.set(key, { key, name: key, ns: null, fn: false, assign: S, text: S.text, shown: shownOf(lead(st), st.end), names: [], free: S.free, order: at, p: F.p, l: st.loc.start.line });
           }
         }
@@ -325,7 +327,8 @@ export function buildTry(idx, src, acorn) {
   const emit = d => {
     if (emitted.has(d.text + '@' + d.order)) return '';
     emitted.add(d.text + '@' + d.order);
-    if (d.fn) return d.text + '\n';
+    /* functions and classes are emitted as written (a class has no init to assign) */
+    if (d.fn || d.cls) return d.text + '\n';
     const v = `var ${d.names.join(', ')};\n`;
     const set = d.pattern ? (d.pattern.startsWith('{') ? `(${d.pattern} = ${d.init})` : `${d.pattern} = ${d.init}`) : `${d.name} = ${d.init}`;
     return `${v}try {\n${set};\n} catch (e) { __skip(${JSON.stringify(d.names.join(', '))}, e); }\n`;
