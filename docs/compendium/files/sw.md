@@ -10,7 +10,7 @@ See [[pin-backup-offline|The PIN, backups, installing and working offline]].
 @@ "self.addEventListener("install""
 **Install**: save the core files, then take over at once (`skipWaiting`) rather than waiting for every open copy of the app to close.
 
-**Activate**: delete every cache with an older version's name, and start handling the open pages (`clients.claim`).
+**Activate**: delete this app's own older caches (names starting `rosegarden-v`, checked by **`OWN_CACHE`**), and take charge of open pages straight away (`clients.claim`). All the Parden Web Apps share one address, `woodenbehere.github.io`, and so one set of caches; clearing only its own means an update to this app no longer deletes the other apps' offline copies, or the Code Compendium's.
 
 @@ "self.addEventListener("fetch""
 **Every request:**

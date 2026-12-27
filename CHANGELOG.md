@@ -2,6 +2,10 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+## v41 — 2026-12-27
+
+- An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.
+
 ## Tools — 2026-12-24 (app unchanged, still v40)
 
 - The compendium's live examples can now use classes and nested names like `A.b.c` (ported from APC Mastery's copy of the tools).
