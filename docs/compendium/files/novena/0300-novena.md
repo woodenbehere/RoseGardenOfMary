@@ -22,6 +22,8 @@ The small helpers everything else uses:
 @@ drawNovCard
 **`drawNovCard()`**: with no novena yet, an invitation and **Begin a 54-Day Novena**. While editing, a box for the intention. Otherwise:
 
+Its buttons have their own ids (`novEditBtn`, `novEditCancel`, `novEditSave`), different from the daily intention card's. Both cards are always in the page, so a shared id would let `$()` find the hidden daily card's button instead (which is what once made **Edit intention** do nothing here).
+
 @@ drawNovCard / const sched
 **Behind, on schedule, or ahead.** `sched` is where you'd be on schedule ([[novSched]]). `diff` is the days prayed minus that: below zero is behind, above zero ahead.
 

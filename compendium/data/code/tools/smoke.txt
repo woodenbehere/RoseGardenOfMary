@@ -67,6 +67,20 @@ for (const width of [344, 390, 884])
     await pg.waitForTimeout(300);
 
     await shot('0-pin');
+    /* every id must be unique: a repeated one makes $(id) find the wrong element (the novena's Edit intention once
+       wired up the hidden daily card's button). Both modes are drawn, then the page is checked. */
+    await step('no repeated ids', async () => {
+      const dup = await pg.evaluate(() => {
+        const m = mode;
+        setMode('novena');
+        setMode('daily');
+        setMode(m);
+        const c = {};
+        document.querySelectorAll('[id]').forEach(e => (c[e.id] = (c[e.id] || 0) + 1));
+        return Object.keys(c).filter(k => c[k] > 1);
+      });
+      if (dup.length) throw new Error('repeated ids: ' + dup.join(', '));
+    });
     await step('create a PIN', async () => {
       for (let k = 0; k < 2; k++) {
         for (const d of '1234') await tap(`#keypad [data-k="${d}"]`);

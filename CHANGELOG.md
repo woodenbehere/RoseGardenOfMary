@@ -2,6 +2,11 @@
 
 Newest first. Each version matches the footer and the cache name in sw.js.
 
+
+## v42 — 2026-12-28
+
+- **Edit intention** on the 54-Day Novena card works again. It shared its button id with the daily intention card, so tapping it did nothing once the Daily Rosary had been opened. The novena card's buttons now have their own ids.
+- The smoke test now fails on any repeated id in the page.
 ## v41 — 2026-12-27
 
 - An update to this app no longer clears the other Parden apps' offline copies. All the apps share one address (woodenbehere.github.io) and so one set of caches; the service worker now clears only this app's own old caches.

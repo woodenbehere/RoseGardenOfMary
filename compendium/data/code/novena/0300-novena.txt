@@ -55,13 +55,13 @@ function drawNovCard() {
     td = prayedTodayDay(n);
   if (editing) {
     c.innerHTML = `<label class="label" for="editNovIntent">Your novena intention</label><textarea id="editNovIntent">${esc(n.intention || '')}</textarea>
-      <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)}</span><span><button class="link-btn" id="editCancel">Cancel</button> <button class="link-btn" id="editSave">Save</button></span></div>`;
+      <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)}</span><span><button class="link-btn" id="novEditCancel">Cancel</button> <button class="link-btn" id="novEditSave">Save</button></span></div>`;
     $('editNovIntent').focus();
-    $('editCancel').onclick = () => {
+    $('novEditCancel').onclick = () => {
       editing = false;
       drawNovCard();
     };
-    $('editSave').onclick = () => {
+    $('novEditSave').onclick = () => {
       n.intention = $('editNovIntent').value.trim();
       editing = false;
       save();
@@ -96,8 +96,8 @@ function drawNovCard() {
   c.innerHTML = `<span class="label">Praying for</span>
     <p class="intent-text${n.intention ? '' : ' empty'}">${n.intention ? esc(n.intention) : 'No intention written yet.'}</p>
     <p class="nov-status">${status}</p><p class="today-why">${esc(sub)}</p>${extra}
-    <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)} · ${cnt} of 54 prayed</span><button class="link-btn" id="editBtn">Edit intention</button></div>`;
-  $('editBtn').onclick = () => {
+    <div class="intent-row"><span class="meta">Began ${fmtDate(n.start)} · ${cnt} of 54 prayed</span><button class="link-btn" id="novEditBtn">Edit intention</button></div>`;
+  $('novEditBtn').onclick = () => {
     editing = true;
     drawNovCard();
   };

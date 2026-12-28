@@ -14,6 +14,7 @@ A tiny web server for the project folder, on a free port, so the page loads as i
 For each width (344, 390, 884) and each theme (light, dark), in a fresh browser with Google Fonts blocked (the test machine may not reach them):
 
 - Any script error, or error in the console, is a problem. `step()` runs one part of the walk and notes it as a problem if it fails, so one failure doesn't hide the rest.
+- **No repeated ids**: both modes are drawn, then every `id` in the page must be unique. A repeated id makes `$(id)` find the wrong element.
 - **Create a PIN** on the real keypad, twice, waiting for the app's check after each round.
 - **The footer and `APP_VERSION`** must both match `sw.js`.
 - **Pray five beads**, and check five are counted; open the **settings**.
